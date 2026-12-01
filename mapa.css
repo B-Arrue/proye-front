@@ -1,4 +1,3 @@
-
 body {
   margin: 0;
   padding: 12px;
@@ -160,6 +159,7 @@ h2 {
 }
 
 .mapa {
+  min-width: 0;
   height: 450px;
   border: 2px solid #2b5329;
 }
@@ -196,5 +196,83 @@ footer {
 @media (min-width: 600px) {
   body {
     padding: 20px;
+  }
+}
+
+.mapa-controles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+#filtros-mapa {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mapa-controles button {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 2px solid #2b5329;
+  background: white;
+  color: #2b5329;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mapa-controles button[aria-pressed="true"] {
+  background: #2b5329;
+  color: white;
+}
+
+.mapa-layout {
+  display: grid;
+  gap: 16px;
+}
+
+.lista-mapa {
+  max-height: 300px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  background: white;
+  border: 1px solid #d8d0bf;
+}
+
+.lista-mapa button {
+  display: block;
+  width: 100%;
+  padding: 10px 14px;
+  border: 0;
+  border-bottom: 1px solid #eae4d8;
+  background: white;
+  color: #292d26;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lista-mapa button:hover {
+  background: #eae4d8;
+}
+
+.lista-mapa small {
+  display: block;
+  color: #5d6358;
+}
+
+@media (min-width: 900px) {
+  .mapa-layout {
+    grid-template-columns: 1fr 300px;
+  }
+
+  .mapa,
+  .lista-mapa {
+    height: 520px;
+    max-height: 520px;
   }
 }
