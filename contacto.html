@@ -66,24 +66,30 @@
             </figcaption>
         </figure>
 
-        <div class="contacto-datos">
+ <div class="contacto-datos">
 
-            <div class="dato">
-                <span class="dato-icono" aria-hidden="true">📍</span>
-                <span>Temuco, Región de La Araucanía, Chile</span>
-            </div>
+    <div class="dato">
+        <span class="dato-icono" aria-hidden="true">
+            <i data-lucide="map-pin"></i>
+        </span>
+        <span>Temuco, Región de La Araucanía, Chile</span>
+    </div>
 
-            <div class="dato">
-                <span class="dato-icono" aria-hidden="true">✉</span>
-                <span>Correo de contacto por definir</span>
-            </div>
+    <div class="dato">
+        <span class="dato-icono" aria-hidden="true">
+            <i data-lucide="mail"></i>
+        </span>
+        <span>Correo de contacto por definir</span>
+    </div>
 
-            <div class="dato">
-                <span class="dato-icono" aria-hidden="true">☎</span>
-                <span>Teléfono de contacto por definir</span>
-            </div>
+    <div class="dato">
+        <span class="dato-icono" aria-hidden="true">
+            <i data-lucide="phone"></i>
+        </span>
+        <span>Teléfono de contacto por definir</span>
+    </div>
 
-        </div>
+</div>
 
     </section>
 
@@ -92,52 +98,100 @@
 
         <h2>Enviar mensaje</h2>
 
-        <form id="formContacto" class="form-contacto">
+        
+<form id="formContacto" class="form-contacto" novalidate>
 
-            <div class="campo">
-                <label for="asunto">Asunto</label>
+    <div class="campo">
+        <label for="nombre">
+            <i data-lucide="user" aria-hidden="true"></i>
+            Nombre completo
+        </label>
 
-                <select id="asunto" name="asunto" required>
-                    <option value="">Selecciona un asunto</option>
-                    <option value="ruta">Consulta sobre una ruta</option>
-                    <option value="actividades">Actividades turísticas</option>
-                    <option value="emprendimiento">Sumar un emprendimiento</option>
-                    <option value="sugerencia">Sugerencias</option>
-                    <option value="otro">Otro</option>
-                </select>
-            </div>
+        <input
+            type="text"
+            id="nombre"
+            name="nombre"
+            placeholder="Escribe tu nombre"
+            autocomplete="name"
+            required
+        >
+    </div>
 
-            <div class="campo">
-                <label for="zona">Zona de interés</label>
+    <div class="campo">
+        <label for="correo">
+            <i data-lucide="mail" aria-hidden="true"></i>
+            Correo electrónico
+        </label>
 
-                <select id="zona" name="zona" required>
-                    <option value="">Selecciona una zona</option>
-                    <option value="temuco">Araucania Lacustre</option>
-                    <option value="cordillera">Araucania Andina</option>
-                    <option value="lacustre">Nahuelbuta</option>
-                    <option value="costera">Araucania Costera</option>
-                    <option value="conguillio"> Conguillio</option>
-                    <option value="otra">Otra zona</option>
-                </select>
-            </div>
+        <input
+            type="email"
+            id="correo"
+            name="correo"
+            placeholder="ejemplo@correo.cl"
+            autocomplete="email"
+            required
+        >
+    </div>
 
-            <div class="campo">
-                <label for="mensaje">Mensaje</label>
+    <div class="campo">
+        <label for="asunto">
+            <i data-lucide="message-circle" aria-hidden="true"></i>
+            Asunto
+        </label>
 
-                <textarea
-                    id="mensaje"
-                    name="mensaje"
-                    rows="7"
-                    placeholder="Escribe tu consulta aquí..."
-                    required
-                ></textarea>
-            </div>
+        <select id="asunto" name="asunto" required>
+            <option value="">Selecciona un asunto</option>
+            <option value="ruta">Consulta sobre una ruta</option>
+            <option value="actividades">Actividades turísticas</option>
+            <option value="emprendimiento">Sumar un emprendimiento</option>
+            <option value="sugerencia">Sugerencias</option>
+            <option value="otro">Otro</option>
+        </select>
+    </div>
 
-            <button type="submit" class="btn-enviar">
-                Enviar mensaje
-            </button>
+    <div class="campo">
+        <label for="zona">
+            <i data-lucide="map-pin" aria-hidden="true"></i>
+            Zona de interés
+        </label>
 
-        </form>
+        <select id="zona" name="zona" required>
+            <option value="">Selecciona una zona</option>
+            <option value="temuco">Temuco</option>
+            <option value="cordillera">Zona cordillerana</option>
+            <option value="lacustre">Zona lacustre</option>
+            <option value="costera">Zona costera</option>
+            <option value="otra">Otra zona</option>
+            <option value="general">Sin preferencia</option>
+        </select>
+    </div>
+
+    <div class="campo">
+        <label for="mensaje">
+            <i data-lucide="message-square" aria-hidden="true"></i>
+            Mensaje
+        </label>
+
+        <textarea
+            id="mensaje"
+            name="mensaje"
+            rows="6"
+            maxlength="1000"
+            placeholder="Escribe tu consulta aquí..."
+            required
+        ></textarea>
+    </div>
+
+    <p id="warningsContacto" role="alert"></p>
+
+    <p id="successContacto" role="status"></p>
+
+    <button type="submit" class="btn-enviar">
+        <i data-lucide="send" aria-hidden="true"></i>
+        Enviar mensaje
+    </button>
+
+</form>
 
     </section>
 
@@ -147,30 +201,13 @@
         EcoRuta Temuco · Proyecto académico de turismo en La Araucanía.
       </p>
     </footer>
-<!-- Script de interactividad para abrir y cerrar el menú lateral -->
-    <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            const menuBtn = document.getElementById("menuBtn");
-            const closeBtn = document.getElementById("closeBtn");
-            const sideDrawer = document.getElementById("sideDrawer");
-            const navOverlay = document.getElementById("navOverlay");
-
-            function openMenu() {
-                sideDrawer.classList.add("open");
-                navOverlay.classList.add("open");
-            }
-
-            function closeMenu() {
-                sideDrawer.classList.remove("open");
-                navOverlay.classList.remove("open");
-            }
-
-            if (menuBtn) menuBtn.addEventListener("click", openMenu);
-            if (closeBtn) closeBtn.addEventListener("click", closeMenu);
-            if (navOverlay) navOverlay.addEventListener("click", closeMenu);
-        });
-    </script>
     <!-- Script conectado a MockAPI -->
     <script src="script.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="contacto.js" defer></script>
+
+<script>
+    lucide.createIcons();
+</script>
   </body>
 </html>

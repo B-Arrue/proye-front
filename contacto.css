@@ -391,3 +391,87 @@ header {
         padding: 10px;
     }
 }
+.dato-icono svg {
+    width: 20px;
+    height: 20px;
+    stroke-width: 1.8;
+}
+/* Campos e iconos del formulario */
+
+.form-contacto .campo label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #1E3D1B;
+}
+
+.form-contacto label svg {
+    width: 18px;
+    height: 18px;
+    stroke-width: 1.8;
+}
+
+.form-contacto input,
+.form-contacto select,
+.form-contacto textarea {
+    width: 100%;
+    padding: 14px;
+    background-color: #f4efe6;
+    border: 1px solid #dcd6cb;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+    color: #1E3D1B;
+    box-sizing: border-box;
+}
+
+.form-contacto input:focus,
+.form-contacto select:focus,
+.form-contacto textarea:focus {
+    outline: 2px solid #2b5329;
+    outline-offset: 2px;
+}
+
+.btn-enviar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.btn-enviar svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* Mensajes de error */
+
+#warningsContacto {
+    background: #fce8e8;
+    color: #a52d2d;
+    border-left: 4px solid #a52d2d;
+    border-radius: 8px;
+    padding: 15px;
+    line-height: 1.6;
+    white-space: pre-line;
+}
+
+/* Mensajes de confirmación */
+
+#successContacto {
+    background: #e8f2e4;
+    color: #2b5329;
+    border-left: 4px solid #2b5329;
+    border-radius: 8px;
+    padding: 15px;
+    line-height: 1.6;
+}
+
+#warningsContacto:empty,
+#successContacto:empty {
+    display: none;
+}
+.btn-enviar:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
