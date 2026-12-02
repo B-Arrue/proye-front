@@ -178,10 +178,11 @@ header img {
     visibility: visible;
 }
 main {
-  max-width: 1500px;
-  margin: 20px auto;
-  padding: 0 20px;
-  object-fit: auto;
+    width: 100%;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+    box-sizing: border-box;
 }
 
 h1,
@@ -518,4 +519,519 @@ nav ul {
   .buscador-rutas__acciones button {
     flex: 1 1 auto;
   }
+}
+
+body {
+    margin: 0;
+}
+
+header {
+    box-sizing: border-box;
+}
+
+.side-drawer {
+    max-width: 100%;
+}
+
+/* Cuadrícula del catálogo */
+
+#resultado-api {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    width: 100%;
+    margin: 20px auto;
+}
+
+#resultado-api article {
+    width: 100%;
+    margin: 0;
+    padding: 16px;
+    box-sizing: border-box;
+    border: 1px solid #dcd6cb;
+    border-radius: 12px;
+    background: white;
+    cursor: pointer;
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+#resultado-api article:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+#resultado-api article img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* Adaptación a tablets */
+
+@media (max-width: 900px) {
+    #resultado-api {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Adaptación a celulares */
+
+@media (max-width: 600px) {
+    #resultado-api {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Ficha de la ruta seleccionada */
+
+#fichaRuta {
+    margin: 40px auto;
+    scroll-margin-top: 100px;
+}
+
+#fichaRuta .detalle-ruta {
+    display: block;
+    width: 100%;
+    background: white;
+    border: 1px solid #dcd6cb;
+    border-radius: 16px;
+    overflow: hidden;
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+.detalle-ruta figure {
+    margin: 0;
+    width: 100%;
+}
+
+#detalleImagen {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+.detalle-contenido {
+    padding: 30px;
+}
+
+#detalleCategoria {
+    display: inline-block;
+    background: #eae4d8;
+    color: #2b5329;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+}
+
+#detalleNombre {
+    color: #1E3D1B;
+    font-size: 1.8rem;
+    margin: 15px 0;
+}
+
+#detalleZona {
+    color: #a56c35;
+}
+
+#detalleDescripcion {
+    line-height: 1.7;
+}
+
+.detalle-contenido ul {
+    list-style: none;
+    padding: 0;
+}
+
+.detalle-contenido li {
+    padding: 10px 0;
+    border-bottom: 1px solid #eae4d8;
+}
+
+/* Formulario de reserva */
+
+#contenedorReserva {
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 30px;
+    background: white;
+    border: 1px solid #dcd6cb;
+    border-radius: 16px;
+    box-sizing: border-box;
+}
+
+#contenedorReserva h2 {
+    color: #1E3D1B;
+    margin-bottom: 25px;
+}
+
+#form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    margin: 0;
+}
+
+.form-reserva .campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-reserva label {
+    color: #1E3D1B;
+    font-weight: bold;
+}
+
+.form-reserva input {
+    width: 100%;
+    padding: 14px;
+    background: #f4efe6;
+    border: 1px solid #dcd6cb;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+.form-reserva input:focus {
+    outline: 2px solid #2b5329;
+    outline-offset: 2px;
+}
+
+.form-reserva input[readonly] {
+    background: #eae4d8;
+}
+
+/* Botones */
+
+#abrirReserva,
+#form button[type="submit"] {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 30px;
+    background: #2b5329;
+    color: white;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#abrirReserva:hover,
+#form button[type="submit"]:hover {
+    background: #1E3D1B;
+}
+
+#cancelarReserva {
+    padding: 12px;
+    border: 1px solid #2b5329;
+    border-radius: 30px;
+    background: transparent;
+    color: #2b5329;
+    cursor: pointer;
+}
+
+#form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Mensajes */
+
+#warnings {
+    color: #a52d2d;
+    white-space: pre-line;
+    margin: 0;
+}
+
+#success {
+    color: #2b5329;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* Mantener ocultos los elementos */
+
+[hidden] {
+    display: none !important;
+}
+
+/* Diseño responsive sisi ulala */
+
+@media (max-width: 600px) {
+    #detalleImagen {
+        height: 200px;
+    }
+
+    .detalle-contenido,
+    #contenedorReserva {
+        padding: 20px;
+    }
+}
+
+/* Mensajes de error personalizados */
+
+#warnings {
+    background-color: #fce8e8;
+    color: #a52d2d;
+    border: 1px solid #e8b4b4;
+    border-left: 4px solid #a52d2d;
+    border-radius: 8px;
+    padding: 15px;
+    font-size: 0.9rem;
+    line-height: 1.8;
+    white-space: pre-line;
+    text-align: left;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#warnings:empty {
+    display: none;
+}
+
+/* Mensaje de reserva exitosa */
+
+#success {
+    background-color: #e8f2e4;
+    color: #2b5329;
+    border: 1px solid #b7d0ad;
+    border-left: 4px solid #2b5329;
+    border-radius: 8px;
+    padding: 15px;
+    text-align: center;
+    font-weight: bold;
+}
+
+#success:empty {
+    display: none;
+}
+
+
+/* ==========================================
+   DISEÑO DEL FORMULARIO DE RESERVA
+   ========================================== */
+
+#contenedorReserva {
+    max-width: 600px;
+    width: 100%;
+    margin: 35px auto;
+    padding: 35px;
+    background: #ffffff;
+    border: 1px solid #dcd6cb;
+    border-radius: 20px;
+    box-sizing: border-box;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+    scroll-margin-top: 100px;
+}
+
+/* Encabezado */
+
+.reserva-encabezado {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 25px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #eae4d8;
+}
+
+#contenedorReserva h2 {
+    color: #1E3D1B;
+    margin: 0 0 8px;
+    font-size: 1.6rem;
+}
+
+.reserva-encabezado p {
+    color: #6b6254;
+    font-size: 0.9rem;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.reserva-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    background: #eae4d8;
+    color: #2b5329;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+/* Campos del formulario */
+
+#contenedorReserva #form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    width: 100%;
+    margin: 0;
+}
+
+.form-reserva .campo {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+}
+
+.form-reserva label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #1E3D1B;
+    font-size: 0.95rem;
+    font-weight: bold;
+}
+
+.form-reserva label svg {
+    width: 18px;
+    height: 18px;
+    stroke-width: 1.8;
+    color: #2b5329;
+}
+
+.form-reserva input {
+    width: 100%;
+    padding: 14px;
+    margin: 0;
+    background-color: #f4efe6;
+    border: 1px solid #dcd6cb;
+    border-radius: 8px;
+    color: #1E3D1B;
+    font-family: inherit;
+    font-size: 1rem;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease;
+}
+
+.form-reserva input:focus {
+    outline: 2px solid #2b5329;
+    outline-offset: 2px;
+}
+
+.form-reserva input[readonly] {
+    background-color: #eae4d8;
+    color: #2b5329;
+    cursor: default;
+}
+
+/* Botones */
+
+.reserva-botones {
+    display: flex;
+    gap: 12px;
+    margin-top: 5px;
+}
+
+#form .reserva-botones button {
+    padding: 14px;
+    border-radius: 30px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+#form .reserva-botones button[type="submit"] {
+    flex: 2;
+    background: #2b5329;
+    color: white;
+    border: 1px solid #2b5329;
+}
+
+#form .reserva-botones button[type="submit"]:hover {
+    background: #1E3D1B;
+}
+
+#form #cancelarReserva {
+    flex: 1;
+    background: transparent;
+    color: #2b5329;
+    border: 1px solid #2b5329;
+}
+
+#form #cancelarReserva:hover {
+    background: #eae4d8;
+}
+
+/* Diseño para celulares */
+
+@media (max-width: 600px) {
+    #contenedorReserva {
+        padding: 22px;
+    }
+
+    #contenedorReserva h2 {
+        font-size: 1.3rem;
+    }
+
+    .reserva-botones {
+        flex-direction: column-reverse;
+    }
+}
+/* Corrección de estilos heredados del formulario */
+
+#contenedorReserva #form {
+    background: transparent;
+    box-shadow: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+    align-items: stretch;
+    text-align: left;
+}
+
+#form .campo {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    margin: 0;
+    gap: 8px;
+}
+
+#form .campo label {
+    text-align: left;
+    justify-content: flex-start;
+    margin: 0;
+}
+
+#form .campo input {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+#form .reserva-botones {
+    display: flex;
+    width: 100%;
+    gap: 12px;
+}
+
+#form .reserva-botones button {
+    width: auto;
+    margin: 0;
+    max-width: none;
+}
+
+#form #cancelarReserva {
+    flex: 1;
+}
+
+#form button[type="submit"] {
+    flex: 2;
 }
