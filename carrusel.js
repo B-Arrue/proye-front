@@ -1,42 +1,38 @@
-const btnleft = document.querySelector('.btn-left'),
-    btnright = document.querySelector('.btn-right'),
-    slider = document.querySelector('#slider'),
-    sliderSection = document.querySelectorAll('.slider-section');
+const carrusel = document.querySelector(".container-carrusel");
+const noticias = carrusel.querySelectorAll(".slider-section");
+const btnIzquierda = carrusel.querySelector(".btn-left");
+const btnDerecha = carrusel.querySelector(".btn-right");
+const indicador = document.getElementById("indicadorNoticia");
+let noticiaActual = 0;
 
- 
-    
- btnleft.addEventListener('click', e => moverIzquierda()); 
- btnright.addEventListener('click', e => moverDerecha());  
+// Mostrar la noticia seleccionada
+function mostrarNoticia(indice) {
+    noticias.forEach((noticia, posicion) => {
 
- let operacion = 0;
-    counter = 0,
-    widthImg = 100 / sliderSection.length;
-
-function moverDerecha() {
-    if (counter >= sliderSection.length-1) {
-        counter= 0;
-        operacion = 0;
-        slider.style.transform = `translate(-${operacion}%)`;
-        
-    }else {
-        counter++;  
-        operacion = operacion + widthImg;
-        slider.style.transform = `translate(-${operacion}%)`;
-        slider.style.transition = "all ease .6s"
-   }
+        noticia.hidden = posicion !== indice;
+    });
+    indicador.textContent =
+        `${indice + 1} de ${noticias.length}`;
 }
 
-function moverIzquierda() {
-    counter --;
-    if (counter < 0) {
-        counter = sliderSection.length-1;
-        operacion = widthImg * (sliderSection.length-1);
-        slider.style.transform = `translate(-${operacion}%)`;
-    } else {
-        operacion = operacion - widthImg;
-        slider.style.transform = `translate(-${operacion}%)`;
-        slider.style.transition = "all ease .6s"
-    }
-    
-
+// Avanzar una noticia
+function siguienteNoticia() {
+    noticiaActual =
+        (noticiaActual + 1) % noticias.length;
+    mostrarNoticia(noticiaActual);
 }
+
+// Retroceder una noticia
+function anteriorNoticia() {
+    noticiaActual =
+        (noticiaActual - 1 + noticias.length)
+        % noticias.length;
+    mostrarNoticia(noticiaActual);
+}
+
+// Eventos de los botones
+btnDerecha.addEventListener("click", siguienteNoticia);
+btnIzquierda.addEventListener("click", anteriorNoticia);
+
+// Mostrar la primera noticia
+mostrarNoticia(noticiaActual);

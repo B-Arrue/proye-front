@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EcoRuta Temuco - Inicio</title>
     <link rel="stylesheet" href="starter.css">
+    <link rel="stylesheet" href="carrusel.css">
     <style>
         /* ESTILOS NUEVOS PARA EL MENÚ LATERAL DESLIZANTE */
         .menu-btn {
@@ -146,29 +147,199 @@
             <a href="#zonas-turisticas">Explorar destinos</a>
             <a href="ruta.html">Ver todas las rutas</a>
             
-            <div class="container-carrusel">
-                <div class="carruseles" id="slider">
-                    <section class="slider-section">
-                        <img src="Imagenes/volcan-llaima.jpg" alt="Volcán Llaima en la Araucanía">
-                    </section>
-                    <section class="slider-section">
-                        <img src="Imagenes/conguillio-llaima.jpg" alt="Bosques de Araucarias en Nahuelbuta">
-                    </section>
-                    <section class="slider-section">
-                        <img src="Imagenes/cordillera.png" alt="Cordillera de la Araucanía Andina">
-                    </section>
-                    <section class="slider-section">
-                        <img src="Imagenes/icalma-araucarias.jpg" alt="Paisaje natural de la región de La Araucanía">
-                    </section>
-                    <section class="slider-section">
-                        <img src="Imagenes/sendero-litoral.jpeg" alt="Volcán Llaima en la Araucanía">
-                    </section>
-                 </div>
-                 <div class="btn-left"><</div>
-                 <div class="btn-right">></div>
-             </div>
-            <script src="carrusel.js"></script>
-        </section>
+
+<div class="noticias">
+
+    <h2 id="tituloNoticias">Noticias de La Araucanía</h2>
+
+    <p>Actualidad, turismo y naturaleza de nuestra región.</p>
+
+    <div class="container-carrusel"
+         role="region"
+         aria-labelledby="tituloNoticias">
+
+        <div class="carruseles" id="slider">
+
+            <!-- NOTICIA 1 -->
+            <article class="slider-section">
+
+                <img
+                    src="imagenes/conguillio-llaima.jpg"
+                    alt="Volcán Llaima junto al lago Conguillío"
+                >
+
+                <div class="noticia-contenido">
+
+                    <span class="noticia-categoria">
+                        Naturaleza
+                    </span>
+
+                    <time datetime="2026-11-22">
+                        22 de noviembre de 2026
+                    </time>
+
+                    <h3>
+                        La Araucanía promueve la educación
+                        ambiental en sus parques
+                    </h3>
+
+                    <p>
+                        240 participantes disfrutaron de
+                        actividades deportivas y educativas
+                        en Malalcahuello y Conguillío,
+                        como parte del programa Crecer
+                        en Movimiento del IND.
+                    </p>
+
+                    <a class="noticia-enlace"
+                       href="https://temucotelevision.cl/web/2026/11/22/de-las-aulas-a-los-parques-240-personas-aprendieron-y-se-movieron-en-contacto-con-la-naturaleza-en-la-araucania/">
+                        Leer noticia · Temuco Televisión
+                    </a>
+
+                    <small class="noticia-credito">
+                        Foto referencial:
+                        <a href="https://commons.wikimedia.org/wiki/File:Volcan_Llaima_y_Lago_Conguill%C3%ADo.jpg">
+                            Mariomxel
+                        </a> ·
+                        <a href="https://creativecommons.org/licenses/by-sa/4.0/">
+                            CC BY-SA 4.0
+                        </a>
+                    </small>
+
+                </div>
+
+            </article>
+
+            <!-- NOTICIA 2 -->
+            <article class="slider-section" hidden>
+
+                <img
+                    src="imagenes/noticia-villarrica.jpg"
+                    alt="Paisaje del lago Villarrica y la bahía de Pucón"
+                    loading="lazy"
+                >
+
+                <div class="noticia-contenido">
+
+                    <span class="noticia-categoria">
+                        Turismo
+                    </span>
+
+                    <time datetime="2026-11-21">
+                        21 de noviembre de 2026
+                    </time>
+
+                    <h3>
+                        Villarrica y Pucón impulsan el
+                        turismo inteligente y sostenible
+                    </h3>
+
+                    <p>
+                        El 30° Congreso Nacional de
+                        Municipalidades Turísticas fue
+                        programado del 24 al 27 de noviembre,
+                        con actividades centradas en
+                        innovación y turismo sostenible.
+                    </p>
+
+                    <a class="noticia-enlace"
+                       href="https://noticiasaraucania.cl/villarrica-y-pucon-seran-sede-del-30-congreso-nacional-de-municipalidades-turisticas-de-chile/">
+                        Leer noticia · Noticias Araucanía
+                    </a>
+
+                    <small class="noticia-credito">
+                        Foto referencial:
+                        <a href="https://commons.wikimedia.org/wiki/File:J25_048_Lago_Villarrica,_Hafenbucht_Puc%C3%B3n.jpg">
+                            Falk2
+                        </a> ·
+                        <a href="https://creativecommons.org/licenses/by-sa/4.0/">
+                            CC BY-SA 4.0
+                        </a>
+                    </small>
+
+                </div>
+
+            </article>
+
+            <!-- NOTICIA 3 -->
+            <article class="slider-section" hidden>
+
+                <img
+                    src="imagenes/noticia-pucon.jpg"
+                    alt="Vista del volcán Villarrica desde Pucón"
+                    loading="lazy"
+                >
+
+                <div class="noticia-contenido">
+
+                    <span class="noticia-categoria">
+                        Sustentabilidad
+                    </span>
+
+                    <time datetime="2026-11-03">
+                        3 de noviembre de 2026
+                    </time>
+
+                    <h3>
+                        Pucón promueve un turismo
+                        más sustentable
+                    </h3>
+
+                    <p>
+                        Un Acuerdo de Producción Limpia
+                        busca mejorar el uso del agua y
+                        la energía, la gestión de residuos
+                        y la protección del patrimonio
+                        natural de la zona lacustre.
+                    </p>
+
+                    <a class="noticia-enlace"
+                       href="https://soychile.cl/temuco/sostenibilidad/2026/11/03/971381/pucon-firma-apl-turismo-sostenible.html">
+                        Leer noticia · SoyChile
+                    </a>
+
+                    <small class="noticia-credito">
+                        Foto referencial:
+                        <a href="https://commons.wikimedia.org/wiki/File:J25_211_Puc%C3%B3n,_Volc%C3%A1n_Villarrica.jpg">
+                            Falk2
+                        </a> ·
+                        <a href="https://creativecommons.org/licenses/by-sa/4.0/">
+                            CC BY-SA 4.0
+                        </a>
+                    </small>
+
+                </div>
+
+            </article>
+
+        </div>
+
+        <!-- CONTROLES DEL CARRUSEL -->
+
+        <div class="carrusel-controles">
+
+            <button type="button"
+                    class="btn-left"
+                    aria-label="Noticia anterior">
+                &#10094;
+            </button>
+
+            <span id="indicadorNoticia" aria-live="polite">
+                1 de 3
+            </span>
+
+            <button type="button"
+                    class="btn-right"
+                    aria-label="Noticia siguiente">
+                &#10095;
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
 
         <!-- ZONAS TURÍSTICAS Y SOBRE EL PROYECTO -->
         <section id="zonas-turisticas">
@@ -301,6 +472,7 @@
 
     <!-- Script conectado a MockAPI -->
     <script src="script.js"></script>
+    <script src="carrusel.js" defer></script>
 
 </body>
 </html>
