@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <html lang="es">
   <head>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>
       Mapa | EcoRuta Temuco
     </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
     <link rel="stylesheet" href="mapa.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
+    <script src="mapa.js" defer></script>
   </head>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
-<script src="mapa.js" defer></script>
   <body>
 <header>
         <a href="index.html">
@@ -48,21 +48,24 @@
           Mapa
         </h1>
         <p>
-          Esta sección servirá para ubicar destinos y recorridos de La Araucanía.
+          Ubica destinos y recorridos de La Araucanía. Filtra por categoría, toca una ruta de la lista para verla en el mapa o usa tu ubicación para encontrar la más cercana.
         </p>
 
-        <!-- Contenedor para cargar los datos dinámicos de MockAPI -->
-        <div id="resultado-api"></div>
-
-        
-          <p>
-            <div class="mapa" id="mapa-leaflet" role="region" aria-label="Mapa de destinos de La Araucanía"></div>
-          </p>
+        <div class="mapa-controles">
+          <div id="filtros-mapa" role="group" aria-label="Filtrar rutas por categoría"></div>
+          <button id="btn-ubicacion" type="button">Mi ubicación</button>
         </div>
+        <p id="estado-mapa" role="status" aria-live="polite"></p>
+
+        <div class="mapa-layout">
+          <div class="mapa" id="mapa-leaflet" role="region" aria-label="Mapa de rutas de La Araucanía"></div>
+          <ul id="lista-mapa" class="lista-mapa"></ul>
+        </div>
+
         <figure>
-            <img src="imagenes/conguillio-llaima.jpg" alt="Volcán Llaima junto al lago Conguillío">
-            <figcaption>Foto: Mariomxel, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</figcaption>
-          </figure>
+          <img src="imagenes/conguillio-llaima.jpg" alt="Volcán Llaima junto al lago Conguillío">
+          <figcaption>Foto: Mariomxel, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</figcaption>
+        </figure>
       </section>
     </main>
     <footer>
@@ -93,7 +96,5 @@
             if (navOverlay) navOverlay.addEventListener("click", closeMenu);
         });
     </script>
-    <!-- Script conectado a MockAPI -->
-    <script src="script.js"></script>
   </body>
 </html>
