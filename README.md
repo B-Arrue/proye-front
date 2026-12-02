@@ -1,93 +1,122 @@
 # EcoRuta Temuco
 
-Sitio web estático para conocer destinos, rutas y experiencias de la Región de La Araucanía.
+Sitio web estático para conocer destinos, rutas y experiencias turísticas de la Región de La Araucanía. Proyecto académico del curso **ICINF1107**.
+
+## Demostración
+
+- Sitio publicado: <https://b-arrue.github.io/proye-front/index.html>
+- Repositorio: <https://github.com/B-Arrue/proye-front>
 
 ## Equipo
 
 | Integrante | Rol |
 |---|---|
-| Asher Galván Diaz | Product Owner |
+| Asher Galván Díaz | Product Owner |
 | Benjamin Ignacio Arrué Chávez | Scrum Master |
 | Diego Andrés Vásquez Contreras | Developer |
 | Benjamin Camila Baeza Pérez | Developer |
 | Paula Rosalía Pastén Guerrero | QA / Tester |
 
-## Sprint 1
+## Funcionalidades
 
-En este sprint se preparó la estructura inicial del sitio con páginas HTML y estilos CSS.
+- **Inicio:** portada, carrusel de fotografías y zonas turísticas destacadas.
+- **Destinos:** tarjetas cargadas desde MockAPI con estados de carga, error y botón para reintentar.
+- **Rutas:** catálogo cargado desde MockAPI, búsqueda por texto y filtros por categoría y dificultad. Incluye una ficha de ruta y un formulario de reserva.
+- **Mapa:** mapa interactivo con Leaflet, ocho rutas de la región, filtros por categoría, listado lateral y enlace a Google Maps para llegar a cada punto.
+- **Experiencias, Cultura e Información:** páginas de contenido sobre turismo, artesanía, gastronomía y recomendaciones para visitar la región.
+- **Navegación:** menú lateral deslizante disponible en todas las páginas, con cierre mediante botón o fondo oscuro.
+- **Accesibilidad:** modo oscuro y modo de lectura para dislexia en todas las páginas, con preferencias guardadas en el navegador.
 
-El sitio incluye:
+## Accesibilidad
 
-- Inicio y navegación entre páginas.
-- Secciones de destinos, experiencias, rutas, cultura e información.
-- Fotografías locales con sus créditos en FUENTES.md.
-- Una página de mapa con un espacio reservado para una próxima etapa.
+El sitio incorpora dos controles en el encabezado de cada página:
 
-El mapa interactivo y los filtros todavía no están implementados.
+- **Modo oscuro:** cambia la paleta del sitio a tonos oscuros para reducir el brillo. El estado se guarda en `localStorage` con la clave `ecoruta-tema`.
+- **Lectura fácil / dislexia:** aumenta el tamaño del texto, el interlineado, el espaciado entre letras y palabras, alinea los párrafos a la izquierda y subraya los enlaces. Usa OpenDyslexic o Atkinson Hyperlegible si están instaladas y, si no, recurre a Comic Sans MS, Trebuchet MS o Verdana. El estado se guarda con la clave `ecoruta-lectura`.
+
+Ambas preferencias se aplican antes de mostrar el contenido (para evitar el destello de tema claro), se mantienen al navegar entre páginas y se sincronizan entre pestañas abiertas. Los botones de accesibilidad incluyen `aria-pressed`, etiquetas accesibles, anuncios con `aria-live`, foco visible y áreas táctiles de al menos 44 px.
+
+También se respeta `prefers-reduced-motion` para desactivar transiciones cuando el sistema lo solicita.
 
 ## Tecnologías
 
-- HTML
-- CSS
-- JavaScript (`fetch`)
-- MockAPI para la sección de destinos
+- HTML5 y CSS3.
+- JavaScript sin frameworks.
+- [Leaflet 1.9.4](https://leafletjs.com/) para el mapa interactivo.
+- [MockAPI](https://mockapi.io/) para los datos de destinos y rutas.
+- `localStorage` para recordar las preferencias de accesibilidad.
+- TypeScript como apoyo de tipado en `mapa.ts` y `ruta.ts`; el sitio publicado funciona con los archivos JavaScript.
 
-El proyecto no requiere instalar dependencias. La página `destinos.html` consulta los destinos en MockAPI.
+No se necesita instalar dependencias para abrir el sitio.
 
-## Configurar MockAPI
+## Estructura del proyecto
 
-1. En MockAPI, crea un proyecto y un recurso llamado `destinos`.
-2. Agrega registros con estos campos de texto: `nombre`, `descripcion`, `imagen`, `alt`, `credito` y `creditoUrl`. Los dos campos de crédito son opcionales. En `imagen`, usa rutas del sitio como `imagenes/conguillio-llaima.jpg`.
-3. El recurso configurado para este proyecto es [`/destinos`](https://6ae3b3b1933120ae20f918c6.mockapi.io/destinos). Si creas otro proyecto MockAPI, cambia `MOCKAPI_DESTINOS_URL` en `destinos.js` por su URL GET.
-4. Abre `destinos.html` mediante un servidor web o la URL publicada. `fetch` puede estar bloqueado al abrir archivos directamente con `file://`.
-
-La interfaz informa los estados de carga, éxito y error, y ofrece un botón para volver a intentar la consulta. El JSON debe ser una lista de objetos que contengan los campos requeridos.
-
-Ejemplo de datos iniciales para el recurso:
-
-```json
-[
-  {
-    "nombre": "Araucanía Lacustre",
-    "descripcion": "Lagos, volcanes y bosques nativos. Una zona para disfrutar de la naturaleza y actividades al aire libre.",
-    "imagen": "imagenes/icalma-araucarias.jpg",
-    "alt": "Laguna de Icalma rodeada de araucarias",
-    "credito": "Foto: Paula Misle",
-    "creditoUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
-  },
-  {
-    "nombre": "Araucanía Andina",
-    "descripcion": "Paisajes de cordillera, volcanes y lagunas de altura.",
-    "imagen": "imagenes/conguillio-llaima.jpg",
-    "alt": "Volcán Llaima junto al lago Conguillío",
-    "credito": "Foto: Mariomxel",
-    "creditoUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
-  },
-  {
-    "nombre": "Nahuelbuta",
-    "descripcion": "Una zona conocida por sus bosques de araucarias y senderos.",
-    "imagen": "imagenes/nahuelbuta-araucaria.jpg",
-    "alt": "Araucaria en el Parque Nacional Nahuelbuta",
-    "credito": "Foto: Roberto Antonio Ancavil Ñ",
-    "creditoUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
-  }
-]
+```text
+proye-front/
+├── index.html
+├── destinos.html
+├── experiencias.html
+├── mapa.html
+├── ruta.html
+├── cultura.html
+├── informacion.html
+├── accesibilidad.css       # controles, modo oscuro y lectura para dislexia
+├── accesibilidad.js        # preferencias, controles y sincronización
+├── starter.css             # estilos generales del inicio y del menú
+├── destinos.css / destinos.js
+├── experiencias.css
+├── cultura.css
+├── informacion.css
+├── mapa.css / mapa.js / mapa.ts
+├── ruta.css / ruta-mockapi.js / ruta-form.js / ruta.ts
+├── carrusel.css / carrusel.js
+├── script.js               # zonas turísticas de MockAPI con respaldo local
+├── Imagenes/ e imagenes/   # fotografías del sitio
+├── FUENTES.md              # créditos y licencias de las fotografías
+└── Registro.md             # registro del proceso de diseño
 ```
 
-## Cómo abrir el sitio
+## Cómo ejecutar el sitio
 
-1. Descarga o clona este repositorio.
-2. Configura la URL de MockAPI en `destinos.js`.
-3. Sirve la carpeta con un servidor web o abre la URL publicada.
-4. Navega a `destinos.html`.
+1. Clona el repositorio:
 
-## Archivos principales
+   ```bash
+   git clone https://github.com/B-Arrue/proye-front.git
+   cd proye-front
+   ```
 
-- destinos.html, experiencias.html, ruta.html, cultura.html, informacion.html y mapa.html: páginas del sitio.
-- destinos.js: consulta y renderizado de los datos de MockAPI.
-- Los archivos CSS contienen los estilos de cada página.
-- imagenes/: fotografías utilizadas en el sitio.
-- FUENTES.md: autores, licencias y enlaces de las fotografías.
+2. Sirve la carpeta con un servidor local. Por ejemplo:
+
+   ```bash
+   python -m http.server 5500
+   ```
+
+3. Abre <http://localhost:5500> en el navegador.
+
+También puedes usar Live Server en VS Code. Es necesario usar un servidor web (no abrir los archivos con `file://`) para que funcionen las consultas `fetch` a MockAPI y la carga del mapa.
+
+El sitio necesita conexión a internet para consultar MockAPI y descargar las imágenes del mapa de OpenStreetMap. Si MockAPI no responde, algunas secciones muestran un mensaje de error y permiten reintentar la carga.
+
+## Recursos MockAPI
+
+- Destinos: <https://6ae3b3b1933120ae20f918c6.mockapi.io/destinos>
+  - Campos: `nombre`, `descripcion`, `imagen`, `alt`, `credito` y `creditoUrl`.
+  - La URL se configura en `destinos.js`.
+- Rutas: <https://6aeb77f6ee39618d7bf85ccd.mockapi.io/ruta>
+  - Campos usados: `nombre`, `categoria`, `zona`, `dificultad`, `duracion`, `distancia` e `imagen` (opcional).
+  - La URL se configura en `ruta-mockapi.js`.
+
+## Despliegue
+
+El sitio se publica con GitHub Pages desde la rama `main`:
+
+- Inicio: <https://b-arrue.github.io/proye-front/index.html>
+- Destinos: <https://b-arrue.github.io/proye-front/destinos.html>
+- Experiencias: <https://b-arrue.github.io/proye-front/experiencias.html>
+- Mapa: <https://b-arrue.github.io/proye-front/mapa.html>
+- Rutas: <https://b-arrue.github.io/proye-front/ruta.html>
+- Cultura: <https://b-arrue.github.io/proye-front/cultura.html>
+- Información: <https://b-arrue.github.io/proye-front/informacion.html>
 
 ## Uso de inteligencia artificial
 
@@ -98,10 +127,6 @@ El equipo es responsable del contenido final y debe poder explicar y modificar e
 ## Registro y planificación
 
 - Registro del proyecto: [Registro.md](Registro.md)
+- Créditos de las fotografías: [FUENTES.md](FUENTES.md)
 - Tablero Kanban: [Trello](https://trello.com/invite/b/6a8df24094a3e2de28389bb0/ATTIf2bcaccf28ab811e33c205cac65963163379A6E2)
 - Tablero de registros: [Trello](https://trello.com/invite/b/6a84bee572cdaf6da933fcd6/ATTI904d89c0069105f76779ad2c3ae530926526136B/mi-tablero-de-trello)
-
-## Despliegue
-
-- Página de destinos: https://b-arrue.github.io/proye-front/destinos.html
-- Recurso MockAPI: https://6ae3b3b1933120ae20f918c6.mockapi.io/destinos
