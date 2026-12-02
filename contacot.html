@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+      Contacto | EcoRuta Temuco
+    </title>
+    <link rel="stylesheet" href="contacto.css">
+  </head>
+  <body>
+<header>
+        <a href="index.html">
+            <img src="Imagenes/logo.png" alt="Logo de EcoRuta Temuco">
+            <span>EcoRuta Temuco</span>
+        </a>
+
+        <!-- Botón de Menú a la derecha -->
+        <button class="menu-btn" id="menuBtn" aria-label="Abrir menú">
+            Menú ▾
+        </button>
+    </header>
+
+    <!-- Panel Lateral Deslizante -->
+    <div class="nav-overlay" id="navOverlay"></div>
+    <nav class="side-drawer" id="sideDrawer">
+        <div class="drawer-header">
+            <h3>Menú de Navegación</h3>
+            <button class="close-btn" id="closeBtn" aria-label="Cerrar menú">&times;</button>
+        </div>
+        <ul class="drawer-list">
+            <li><a href="index.html" class="drawer-link">Inicio</a></li>
+            <li><a href="destinos.html" class="drawer-link">Destinos</a></li>
+            <li><a href="experiencias.html" class="drawer-link">Experiencias</a></li>
+            <li><a href="mapa.html" class="drawer-link">Mapa</a></li>
+            <li><a href="ruta.html" class="drawer-link">Ruta</a></li>
+            <li><a href="cultura.html" class="drawer-link">Cultura</a></li>
+            <li><a href="informacion.html" class="drawer-link">Información</a></li>
+            <li><a href="contacto.html" class="drawer-link">Contacto</a></li>
+        </ul>
+    </nav>
+    <main>
+      <section>
+        <h1>
+          Información para tu visita
+        </h1>
+        <p>
+          Consejos sencillos para planificar un recorrido responsable.
+        </p>
+
+        <!-- Contenedor para cargar los datos dinámicos de MockAPI -->
+        <div id="resultado-api"></div>
+
+        <article>
+          <h2>
+            ¿Cuándo viajar?
+          </h2>
+          <p>
+            El clima y las actividades disponibles cambian según la temporada. Revisa las condiciones antes de salir.
+          </p>
+        </article>
+        <article>
+          <h2>
+            ¿Qué llevar?
+          </h2>
+          <p>
+            Usa ropa cómoda y adecuada al clima. Para una caminata, lleva agua y calzado apropiado.
+          </p>
+        </article>
+        <article>
+          <figure>
+            <img src="imagenes/icalma-araucarias.jpg" alt="Laguna de Icalma rodeada de araucarias">
+            <figcaption>Foto: Paula Misle, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</figcaption>
+          </figure>
+          <h2>
+            Cuida el entorno
+          </h2>
+          <p>
+            Respeta los senderos, no dejes basura y sigue las indicaciones de cada lugar.
+          </p>
+        </article>
+      </section>
+    </main>
+    <footer>
+      <p>
+        EcoRuta Temuco · Proyecto académico de turismo en La Araucanía.
+      </p>
+    </footer>
+<!-- Script de interactividad para abrir y cerrar el menú lateral -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const menuBtn = document.getElementById("menuBtn");
+            const closeBtn = document.getElementById("closeBtn");
+            const sideDrawer = document.getElementById("sideDrawer");
+            const navOverlay = document.getElementById("navOverlay");
+
+            function openMenu() {
+                sideDrawer.classList.add("open");
+                navOverlay.classList.add("open");
+            }
+
+            function closeMenu() {
+                sideDrawer.classList.remove("open");
+                navOverlay.classList.remove("open");
+            }
+
+            if (menuBtn) menuBtn.addEventListener("click", openMenu);
+            if (closeBtn) closeBtn.addEventListener("click", closeMenu);
+            if (navOverlay) navOverlay.addEventListener("click", closeMenu);
+        });
+    </script>
+    <!-- Script conectado a MockAPI -->
+    <script src="script.js"></script>
+  </body>
+</html>
