@@ -14,7 +14,6 @@ Sitio web estático para conocer destinos, rutas y experiencias turísticas de l
 | Asher Galván Díaz | Product Owner |
 | Benjamin Ignacio Arrué Chávez | Scrum Master |
 | Diego Andrés Vásquez Contreras | Developer |
-| Benjamin Camila Baeza Pérez | Developer |
 | Paula Rosalía Pastén Guerrero | QA / Tester |
 
 ## Funcionalidades
