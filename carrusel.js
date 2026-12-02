@@ -34,5 +34,20 @@ function anteriorNoticia() {
 btnDerecha.addEventListener("click", siguienteNoticia);
 btnIzquierda.addEventListener("click", anteriorNoticia);
 
+// Evitar la selección accidental de las flechas
+
+btnIzquierda.addEventListener("mousedown", (event) => {
+    event.preventDefault();
+});
+
+btnDerecha.addEventListener("mousedown", (event) => {
+    event.preventDefault();
+});
+
 // Mostrar la primera noticia
 mostrarNoticia(noticiaActual);
+
+
+if (typeof lucide !== "undefined") {
+    lucide.createIcons();
+}

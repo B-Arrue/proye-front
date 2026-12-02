@@ -135,6 +135,7 @@ main .noticias .slider-section img {
     font-size: 1.2rem;
     cursor: pointer;
     transition: background-color 0.2s ease;
+    user-select: none;
 }
 
 .carrusel-controles button:hover {
@@ -185,4 +186,24 @@ main .noticias .slider-section img {
         width: 100%;
         text-align: center;
     }
+}
+.carrusel-controles,
+.carrusel-controles * {
+    user-select: none !important;
+    -webkit-user-select: none !important;
+}
+
+.carrusel-controles button svg {
+    width: 22px;
+    height: 22px;
+    stroke-width: 2;
+    pointer-events: none;
+}
+
+.btn-left,
+.btn-right,
+.btn-left *,
+.btn-right * {
+    user-select: none !important;
+    -webkit-user-select: none !important;
 }

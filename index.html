@@ -216,7 +216,7 @@
             <article class="slider-section" hidden>
 
                 <img
-                    src="imagenes/noticia-villarrica.jpg"
+                    src="imagenes/noticia-villarica.jpg"
                     alt="Paisaje del lago Villarrica y la bahía de Pucón"
                     loading="lazy"
                 >
@@ -317,32 +317,49 @@
         </div>
 
         <!-- CONTROLES DEL CARRUSEL -->
+<div class="carrusel-controles">
 
-        <div class="carrusel-controles">
+    <button type="button"
+            class="btn-left"
+            aria-label="Noticia anterior">
 
-            <button type="button"
-                    class="btn-left"
-                    aria-label="Noticia anterior">
-                &#10094;
-            </button>
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="2"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             aria-hidden="true">
 
-            <span id="indicadorNoticia" aria-live="polite">
-                1 de 3
-            </span>
+            <path d="m15 18-6-6 6-6"></path>
 
-            <button type="button"
-                    class="btn-right"
-                    aria-label="Noticia siguiente">
-                &#10095;
-            </button>
+        </svg>
 
-        </div>
+    </button>
 
-    </div>
+    <span id="indicadorNoticia" aria-live="polite">
+        1 de 3
+    </span>
+
+    <button type="button"
+            class="btn-right"
+            aria-label="Noticia siguiente">
+
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="2"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             aria-hidden="true">
+
+            <path d="m9 18 6-6-6-6"></path>
+
+        </svg>
+
+    </button>
 
 </div>
-
-
         <!-- ZONAS TURÍSTICAS Y SOBRE EL PROYECTO -->
         <section id="zonas-turisticas">
             <h2>Zonas Turísticas</h2>
@@ -475,6 +492,10 @@
     <!-- Script conectado a MockAPI -->
     <script src="script.js"></script>
     <script src="carrusel.js" defer></script>
+    <script src="contacto.js" defer></script>
 
+<script>
+    lucide.createIcons();
+</script>
 </body>
 </html>
