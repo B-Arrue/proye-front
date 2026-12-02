@@ -386,3 +386,214 @@ footer a:hover {
     grid-template-columns: 1fr 1fr 1fr;
     gap: 20px;
   }
+
+
+/* ZONAS TURÍSTICAS  MOCKAPI */
+
+#zonas-turisticas {
+    max-width: 1200px;
+    margin: 35px auto;
+    padding: 25px;
+}
+
+.zonas-contenido {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+}
+
+#lista-zonas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    width: 100%;
+}
+#lista-zonas .tarjeta-zona {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background: white;
+    border: 1px solid #dcd6cb;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+#lista-zonas .tarjeta-zona img {
+    width: 100%;
+    height: 180px;
+    margin: 0;
+    object-fit: cover;
+    border-radius: 0;
+}
+
+.zona-info {
+    padding: 20px;
+}
+
+.zona-info h3 {
+    font-size: 1.2rem;
+    color: #1E3D1B;
+    margin: 10px 0;
+}
+
+.zona-info .zona-categoria {
+    font-size: 0.85rem;
+    color: #875526;
+}
+
+.zona-info a {
+    display: inline-block;
+    color: #2b5329;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+/* Panel sobre el proyecto */
+
+#zonas-turisticas .sobre-proyecto {
+    width: 100%;
+    margin: 0;
+    padding: 25px;
+    border: 1px solid #dcd6cb;
+    border-radius: 14px;
+    background: #f4efe6;
+}
+
+.sobre-proyecto h3 {
+    font-size: 1.4rem;
+    color: #1E3D1B;
+}
+
+.sobre-proyecto p {
+    margin: 15px 0;
+}
+
+.sobre-proyecto ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 0;
+    margin: 20px 0;
+}
+
+.sobre-proyecto li {
+    background: #eae4d8;
+    color: #2b5329;
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.sobre-proyecto > a {
+    display: block;
+    background: #2b5329;
+    color: white;
+    border-radius: 30px;
+    padding: 12px;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* Estados de la API */
+
+#estado-carga {
+    padding: 15px;
+    color: #2b5329;
+}
+
+#estado-error {
+    padding: 15px;
+    margin-bottom: 15px;
+    background: #fce8e8;
+    color: #a52d2d;
+    border-left: 4px solid #a52d2d;
+    border-radius: 8px;
+}
+
+#reintentar-inicio {
+    background: #2b5329;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 10px 20px;
+    margin-bottom: 15px;
+    cursor: pointer;
+}
+
+#zonas-turisticas [hidden] {
+    display: none !important;
+}
+
+#zonas-turisticas a:focus-visible,
+#zonas-turisticas button:focus-visible {
+    outline: 2px solid #2b5329;
+    outline-offset: 4px;
+}
+
+/* Diseño adaptable */
+
+@media (max-width: 900px) {
+    .zonas-contenido {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    #lista-zonas {
+        grid-template-columns: 1fr;
+    }
+
+    #zonas-turisticas {
+        padding: 15px;
+    }
+}
+
+/* Alineación de las tarjetas turísticas */
+
+#lista-zonas .tarjeta-zona {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    box-sizing: border-box;
+    background: white;
+    border: 1px solid #dcd6cb;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+#lista-zonas .tarjeta-zona img {
+    display: block;
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+#lista-zonas .zona-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 20px;
+}
+
+#lista-zonas .zona-info a {
+    display: block;
+    margin-top: auto;
+    padding: 12px 16px;
+    background: #2b5329;
+    color: white;
+    border-radius: 30px;
+    text-align: center;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+#lista-zonas .zona-info a:hover {
+    background: #1E3D1B;
+}
+
+#lista-zonas .zona-info p {
+    line-height: 1.6;
+    margin-bottom: 18px;
+}

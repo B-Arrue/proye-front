@@ -360,50 +360,84 @@
     </button>
 
 </div>
-        <!-- ZONAS TURÍSTICAS Y SOBRE EL PROYECTO -->
-        <section id="zonas-turisticas">
-            <h2>Zonas Turísticas</h2>
 
-            <!-- Tarjeta 1 -->
-            <article>
-                <img src="Imagenes/volcan-llaima.jpg" alt="Vista de la Araucanía Lacustre">
-                <p>Lagos · Naturaleza</p>
-                <h3>Araucanía Lacustre</h3>
-                <p>Lagos, volcanes y bosques nativos al borde de la Patagonia.</p>
-            </article>
+<!-- ZONAS TURÍSTICAS Y SOBRE EL PROYECTO -->
 
-            <!-- Tarjeta 2 -->
-            <article>
-                <img src="Imagenes/cordillera.png" alt="Cordillera de la Araucanía Andina">
-                <p>Montaña · Aventura</p>
-                <h3>Araucanía Andina</h3>
-                <p>Cordillera, géiseres, ski y lagunas de altura.</p>
-            </article>
+<section id="zonas-turisticas">
 
-            <!-- Tarjeta 3 -->
-            <article>
-                <img src="Imagenes/nahuelbuta-araucaria.jpg" alt="Bosques de Araucarias en Nahuelbuta">
-                <p>Bosque · Trekking</p>
-                <h3>Nahuelbuta</h3>
-                <p>Cordillera de la costa, bosques de araucarias milenarias.</p>
-            </article>
+    <h2>Zonas Turísticas</h2>
 
-            <!-- Panel Lateral -->
-            <aside>
-                <h3>Sobre el Proyecto</h3>
-                <p>EcoRuta Temuco conecta a visitantes con la rica oferta natural, cultural y gastronómica de La Araucanía.</p>
-                <p>Descubre rutas, emprendimientos locales y experiencias únicas respetando el medioambiente.</p>
+    <div class="zonas-contenido">
 
-                <ul>
-                    <li>6+ Zonas</li>
-                    <li>24+ Rutas</li>
-                    <li>3 Niveles</li>
-                    <li>100% Sustentable</li>
-                </ul>
+        <div class="zonas-catalogo">
 
-                <a href="ruta.html">Ver catálogo de rutas</a>
-            </aside>
-        </section>
+            <p id="estado-carga" role="status" hidden>
+                Cargando destinos...
+            </p>
+
+            <p id="estado-error" role="alert" hidden></p>
+
+            <button type="button"
+                    id="reintentar-inicio"
+                    hidden>
+                Reintentar
+            </button>
+
+            <!-- Contenedor exclusivo de MockAPI -->
+            <div id="lista-zonas"
+<div class="zonas-catalogo">
+
+    <p id="estado-carga" role="status" hidden>
+        Cargando destinos...
+    </p>
+
+    <p id="estado-error" role="alert" hidden></p>
+
+    <button type="button"
+            id="reintentar-inicio"
+            hidden>
+        Reintentar
+    </button>
+
+    <div id="lista-zonas" aria-busy="false"></div>
+
+</div>
+            </div>
+
+        </div>
+
+        <aside class="sobre-proyecto">
+
+            <h3>Sobre el Proyecto</h3>
+
+            <p>
+                EcoRuta Temuco conecta a visitantes con
+                la rica oferta natural, cultural y
+                gastronómica de La Araucanía.
+            </p>
+
+            <p>
+                Descubre rutas, emprendimientos locales
+                y experiencias únicas respetando el
+                medioambiente.
+            </p>
+
+            <ul>
+                <li>Naturaleza</li>
+                <li>Aventura</li>
+                <li>Exploración</li>
+                <li>Turismo responsable</li>
+            </ul>
+
+            <a href="ruta.html">
+                Ver catálogo de rutas
+            </a>
+
+        </aside>
+
+    </div>
+
+</section>
 
         <!-- VENTAJAS -->
         <section>
@@ -490,12 +524,11 @@
     </script>
 
     <!-- Script conectado a MockAPI -->
-    <script src="script.js"></script>
     <script src="carrusel.js" defer></script>
-    <script src="contacto.js" defer></script>
 
-<script>
-    lucide.createIcons();
+    <!-- API de destinos de la página principal -->
+    <script src="inicio.js" defer></script>
+
 </script>
 </body>
 </html>
