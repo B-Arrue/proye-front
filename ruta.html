@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>EcoRuta Temuco - Rutas y Actividades</title>
   <link rel="stylesheet" href="ruta.css">
+  
 </head>
 <body>
 
@@ -104,86 +105,112 @@
 </section>
 
     <!-- DETALLE / FICHA DE RUTA -->
-    <section>
-      <h2>Ficha de Ruta</h2>
+<section id="fichaRuta" hidden>
 
-      <article class="detalle-ruta">
+    <h2>Ficha de Ruta</h2>
+
+    <article class="detalle-ruta">
+
         <figure>
-          <img src="imagenes/volcan-llaima.jpg" alt="Vista en detalle del Circuito Volcán Llaima">
+            <img id="detalleImagen" alt="">
         </figure>
 
-        <div>
-          <div>
-            <span>Trekking</span>
-            <span>Alta dificultad</span>
-            <h3>Circuito Volcán Llaima</h3>
-            <p>Araucanía Andina</p>
-            <p>Un recorrido de alta montaña que rodea el volcán Llaima, uno de los más activos de Sudamérica. Atraviesa paisajes de lava solidificada, bosques de araucarias y miradores únicos con vistas al Parque Nacional Conguillío.</p>
-          </div>
+        <div class="detalle-contenido">
 
-          <!-- Especificaciones Técnicas -->
-          <dl>
-            <div>
-              <dt>Duración</dt>
-              <dd>2 días</dd>
-            </div>
-            <div>
-              <dt>Distancia</dt>
-              <dd>28 km</dd>
-            </div>
-            <div>
-              <dt>Desnivel</dt>
-              <dd>+1 400 m</dd>
-            </div>
-            <div>
-              <dt>Punto de inicio</dt>
-              <dd>Sector Captrén</dd>
-            </div>
-            <div>
-              <dt>Temporada</dt>
-              <dd>Dic – Mar</dd>
-            </div>
-            <div>
-              <dt>Punto de llegada</dt>
-              <dd>Guardería Truful</dd>
-            </div>
-          </dl>
-          <form action="" method="POST" id="form">
-            <fieldset>
-              <legend>Reservar ruta</legend>
-              <label for="nombre">Nombre:</label>
-              <input type="text" name="nombre" id="nombre" >
-              <br>
-              <label for="email">Email:</label>
-              <input type="email" id="email"  name="email" >
-              <br>
-              <label for="telefono">Teléfono:</label>
-              <input type="tel" id="telefono"  name="telefono">
-              <br>
-              <label for="ruta">Elige una ruta:</label>
-                  <select id="ruta" name="ruta">
-                    <option value="Circuito Volcán Llaima">Circuito Volcán Llaima</option>
-                    <option value="Sendero Araucarias Milenarias">Sendero Araucarias Milenarias</option>
-                    <option value="Ruta de los Lagos">Ruta de los Lagos</option>
-                    <option value="Sendero Litoral Toltén">Sendero Litoral Toltén</option>
-                    <option value="Ruta Cultural Mapuche">Ruta Cultural Mapuche</option>
-                    <option value="Travesía Lonquimay">Travesía Lonquimay</option>
-                    <option value="Bahía Ensenada">Bahía Ensenada</option>
-                    <option value="Mirador Piedra del Águila">Mirador Piedra del Águila</option>
+            <span id="detalleCategoria"></span>
 
-                  </select>
-              <br>
-              <label for="fecha">Fecha:</label>
-              <input type="date" name="fecha" id="fecha"  >
-              <br>
-              <button type="submit">Reservar</button>
-              <p class="warnings" id="warnings"></p>
-              <p class="success" id="success"></p>
-            </fieldset>
-          </form>
-          <a href="#">Reservar experiencia</a>
+            <h3 id="detalleNombre"></h3>
+
+            <p id="detalleZona"></p>
+
+            <p id="detalleDescripcion"></p>
+
+            <ul>
+                <li id="detalleDificultad"></li>
+                <li id="detalleDuracion"></li>
+                <li id="detalleDistancia"></li>
+            </ul>
+
+            <button type="button" id="abrirReserva">
+                Reservar experiencia
+            </button>
+
         </div>
-      </article>
+
+    </article>
+
+    <p id="success" class="success" role="status"></p>
+
+    <section id="contenedorReserva" hidden>
+
+<div class="reserva-encabezado">
+    <span class="reserva-icono" aria-hidden="true">
+        <i data-lucide="calendar-check"></i>
+    </span>
+
+    <div>
+        <h2>Reserva tu experiencia</h2>
+        <p>Completa tus datos para comenzar tu aventura.</p>
+    </div>
+</div>
+          <form id="form" class="form-reserva" novalidate>
+
+            <div class="campo">
+              <label for="nombre">
+                  <i data-lucide="user" aria-hidden="true"></i>
+                  Nombre completo
+              </label>
+                <input type="text" id="nombre" name="nombre" required>
+            </div>
+
+            <div class="campo">
+                                <label for="email">
+                    <i data-lucide="mail" aria-hidden="true"></i>
+                    Correo electrónico
+                </label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="campo">
+                    <label for="telefono">
+                        <i data-lucide="phone" aria-hidden="true"></i>
+                        Teléfono
+                    </label>
+                <input type="tel" id="telefono" name="telefono" required>
+            </div>
+
+            <div class="campo">
+               <label for="ruta">
+    <i data-lucide="map-pin" aria-hidden="true"></i>
+    Ruta seleccionada
+</label>
+                <input type="text" id="ruta" name="ruta" readonly>
+            </div>
+
+            <div class="campo">
+           <label for="fecha">
+    <i data-lucide="calendar" aria-hidden="true"></i>
+    Fecha de reserva
+</label>
+                <input type="date" id="fecha" name="fecha" required>
+            </div>
+
+            <p id="warnings" class="warnings" role="alert"></p>
+
+            <div class="reserva-botones">
+
+                <button type="button" id="cancelarReserva">
+                    Cancelar
+                </button>
+
+                <button type="submit">
+                    Reservar
+                </button>
+
+</div>
+
+        </form>
+
     </section>
 
   </main>
@@ -236,6 +263,12 @@
     </div>
   </footer>
 <!-- ... resto de scripts de la página ... -->
-    <script type="module" src="ruta-form.js"></script>
+    <script src="ruta-mockapi.js" defer></script>
+    <script src="ruta-form.js" defer></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+<script>
+    lucide.createIcons();
+</script>
 </body>
 </html>
