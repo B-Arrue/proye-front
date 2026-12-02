@@ -16,12 +16,10 @@
             font-weight: bold;
             cursor: pointer;
             border-radius: 4px;
-            transition: background 0.3s ease;
-        }
+            transition: background 0.3s ease;}
 
         .menu-btn:hover {
-            background-color: rgba(30, 61, 27, 0.1);
-        }
+            background-color: rgba(30, 61, 27, 0.1);}
 
         /* Panel lateral (Drawer) que se abre de derecha a izquierda */
         .side-drawer {
@@ -29,7 +27,6 @@
             top: 0;
             right: -400px; /* Oculto inicialmente a la derecha */
             width: 350px;
-            max-width: 100vw;
             height: 100%;
             background-color: #f4efe6;
             box-shadow: -5px 0 20px rgba(0, 0, 0, 0.15);
@@ -38,12 +35,10 @@
             display: flex;
             flex-direction: column;
             box-sizing: border-box;
-            padding: 2.5rem 2rem;
-        }
+            padding: 2.5rem 2rem;}
 
         .side-drawer.open {
-            right: 0; /* Se desliza a la pantalla */
-        }
+            right: 0; /* Se desliza a la pantalla */}
 
         .drawer-header {
             display: flex;
@@ -51,14 +46,12 @@
             align-items: center;
             border-bottom: 1px solid #dcd6cb;
             padding-bottom: 1rem;
-            margin-bottom: 1.5rem;
-        }
+            margin-bottom: 1.5rem;}
 
         .drawer-header h3 {
             margin: 0;
             color: #1E3D1B;
-            font-size: 1.3rem;
-        }
+            font-size: 1.3rem;}
 
         .close-btn {
             background: none;
@@ -66,12 +59,10 @@
             font-size: 2rem;
             cursor: pointer;
             color: #6b6254;
-            line-height: 1;
-        }
+            line-height: 1;}
 
         .close-btn:hover {
-            color: #1E3D1B;
-        }
+            color: #1E3D1B;}
 
         .drawer-list {
             list-style: none;
@@ -79,44 +70,19 @@
             margin: 0;
             display: flex;
             flex-direction: column;
-            gap: 0.85rem;
-        }
+            gap: 1.2rem;}
 
         .drawer-link {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 6px 8px;
-            border-radius: 8px;
             text-decoration: none;
             color: #1E3D1B;
             font-size: 1.1rem;
             font-weight: 600;
-            transition: transform 0.2s ease, background-color 0.2s ease;
-        }
+            transition: transform 0.2s ease;
+            display: inline-block;}
 
-        .drawer-link:hover,
-        .drawer-link:focus-visible {
+        .drawer-link:hover {
             transform: translateX(5px);
-            background-color: rgba(30, 61, 27, 0.07);
-        }
-
-        .drawer-icon {
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            background-color: #e6dfd1;
-            color: #1E3D1B;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .drawer-icon svg {
-            width: 17px;
-            height: 17px;
-        }
+            text-decoration: underline;}
 
         /* Fondo oscuro difuminado (Overlay) */
         .nav-overlay {
@@ -129,13 +95,11 @@
             z-index: 1500;
             opacity: 0;
             visibility: hidden;
-            transition: opacity 0.3s ease, visibility 0.3s ease;
-        }
+            transition: opacity 0.3s ease, visibility 0.3s ease;}
 
         .nav-overlay.open {
             opacity: 1;
-            visibility: visible;
-        }
+            visibility: visible;}
     </style>
 </head>
 <body>
@@ -154,27 +118,189 @@
 
     <!-- Panel Lateral Deslizante -->
     <div class="nav-overlay" id="navOverlay"></div>
-    <nav class="side-drawer" id="sideDrawer" aria-label="Menú de Navegación">
+    <nav class="side-drawer" id="sideDrawer">
         <div class="drawer-header">
             <h3>Menú de Navegación</h3>
             <button class="close-btn" id="closeBtn" aria-label="Cerrar menú">&times;</button>
         </div>
         <ul class="drawer-list">
-            <li>
-                <a href="index.html" class="drawer-link">
-                    <span class="drawer-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9 20v-6h6v6"/>
-                        </svg>
-                    </span>
-                    <span>Inicio</span>
-                </a>
-            </li>
-            <li>
-                <a href="destinos.html" class="drawer-link">
-                    <span class="drawer-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M3 19l6-11 4.5 7 3-4.5L21 19H3z"/>
-                        </svg>
-                    </span>
-                    <span>Destinos</span>
+            <li><a href="index.html" class="drawer-link">Inicio</a></li>
+            <li><a href="destinos.html" class="drawer-link">Destinos</a></li>
+            <li><a href="experiencias.html" class="drawer-link">Experiencias</a></li>
+            <li><a href="mapa.html" class="drawer-link">Mapa</a></li>
+            <li><a href="ruta.html" class="drawer-link">Ruta</a></li>
+            <li><a href="cultura.html" class="drawer-link">Cultura</a></li>
+            <li><a href="informacion.html" class="drawer-link">Información</a></li>
+            <li><a href="contacto.html" class="drawer-link">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <main>
+
+        <!-- HERO / PORTADA -->
+        <section>
+            <p>LA ARAUCANÍA · CHILE</p>
+            <h1>Descubre La Araucanía</h1>
+            <p>Naturaleza, cultura y aventura en el corazón del sur de Chile.</p>
+            
+            <a href="#zonas-turisticas">Explorar destinos</a>
+            <a href="ruta.html">Ver todas las rutas</a>
+            
+            <div class="container-carrusel">
+                <div class="carruseles" id="slider">
+                    <section class="slider-section">
+                        <img src="Imagenes/volcan-llaima.jpg" alt="Volcán Llaima en la Araucanía">
+                    </section>
+                    <section class="slider-section">
+                        <img src="Imagenes/conguillio-llaima.jpg" alt="Bosques de Araucarias en Nahuelbuta">
+                    </section>
+                    <section class="slider-section">
+                        <img src="Imagenes/cordillera.png" alt="Cordillera de la Araucanía Andina">
+                    </section>
+                    <section class="slider-section">
+                        <img src="Imagenes/icalma-araucarias.jpg" alt="Paisaje natural de la región de La Araucanía">
+                    </section>
+                    <section class="slider-section">
+                        <img src="Imagenes/sendero-litoral.jpeg" alt="Volcán Llaima en la Araucanía">
+                    </section>
+                 </div>
+                 <div class="btn-left"><</div>
+                 <div class="btn-right">></div>
+             </div>
+            <script src="carrusel.js"></script>
+        </section>
+
+        <!-- ZONAS TURÍSTICAS Y SOBRE EL PROYECTO -->
+        <section id="zonas-turisticas">
+            <h2>Zonas Turísticas</h2>
+
+            <!-- Tarjeta 1 -->
+            <article>
+                <img src="Imagenes/volcan-llaima.jpg" alt="Vista de la Araucanía Lacustre">
+                <p>Lagos · Naturaleza</p>
+                <h3>Araucanía Lacustre</h3>
+                <p>Lagos, volcanes y bosques nativos al borde de la Patagonia.</p>
+            </article>
+
+            <!-- Tarjeta 2 -->
+            <article>
+                <img src="Imagenes/cordillera.png" alt="Cordillera de la Araucanía Andina">
+                <p>Montaña · Aventura</p>
+                <h3>Araucanía Andina</h3>
+                <p>Cordillera, géiseres, ski y lagunas de altura.</p>
+            </article>
+
+            <!-- Tarjeta 3 -->
+            <article>
+                <img src="Imagenes/nahuelbuta-araucaria.jpg" alt="Bosques de Araucarias en Nahuelbuta">
+                <p>Bosque · Trekking</p>
+                <h3>Nahuelbuta</h3>
+                <p>Cordillera de la costa, bosques de araucarias milenarias.</p>
+            </article>
+
+            <!-- Panel Lateral -->
+            <aside>
+                <h3>Sobre el Proyecto</h3>
+                <p>EcoRuta Temuco conecta a visitantes con la rica oferta natural, cultural y gastronómica de La Araucanía.</p>
+                <p>Descubre rutas, emprendimientos locales y experiencias únicas respetando el medioambiente.</p>
+
+                <ul>
+                    <li>6+ Zonas</li>
+                    <li>24+ Rutas</li>
+                    <li>3 Niveles</li>
+                    <li>100% Sustentable</li>
+                </ul>
+
+                <a href="ruta.html">Ver catálogo de rutas</a>
+            </aside>
+        </section>
+
+        <!-- VENTAJAS -->
+        <section>
+            <h2>¿Por qué explorar La Araucanía?</h2>
+            <p>Una región donde conviven volcanes activos, lagos milenarios y la sabiduría mapuche.</p>
+
+            <article>
+                <h3>Naturaleza preservada</h3>
+                <p>Parques nacionales y reservas de bosque nativo con flora y fauna endémica.</p>
+            </article>
+
+            <article>
+                <h3>Aventura de alto estándar</h3>
+                <p>Rutas para todos los niveles con señalética clara y puntos de descanso.</p>
+            </article>
+
+            <article>
+                <h3>Turismo responsable</h3>
+                <p>Emprendimientos locales comprometidos con el medioambiente y las comunidades.</p>
+            </article>
+        </section>
+
+        <!-- LLAMADO A LA ACCIÓN -->
+        <section>
+            <h2>¿Quieres sumar tu emprendimiento?</h2>
+            <p>Si tienes una actividad o ruta turística sustentable en La Araucanía, escríbenos.</p>
+            <a href="contacto.html">Contactar</a>
+        </section>
+
+    </main>
+
+    <footer>
+        <div>
+            <img src="Imagenes/logo.png" alt="Logo EcoRuta Temuco">
+            <p>EcoRuta Temuco</p>
+            <p>Plataforma de turismo sustentable para la región de La Araucanía. Proyecto académico — ICINF1107.</p>
+        </div>
+
+        <div>
+            <p>NAVEGACIÓN</p>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="destinos.html">Destinos</a></li>
+                <li><a href="experiencias.html">Experiencias</a></li>
+                <li><a href="mapa.html">Mapa</a></li>
+                <li><a href="ruta.html">Ruta</a></li>
+                <li><a href="cultura.html">Cultura</a></li>
+                <li><a href="informacion.html">Información</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <p>AVISO LEGAL</p>
+            <p>Los contenidos de este sitio son de carácter ilustrativo y pertenecen a sus respectivos autores. Uso educativo.</p>
+        </div>
+
+        <div>
+            <p>© 2026 EcoRuta Temuco. Todos los derechos reservados.</p>
+            <p>Desarrollado con fines académicos · Universidad · ICINF1107</p>
+            <a href="#">Política de privacidad</a>
+            <a href="#">Términos de uso</a>
+        </div>
+    </footer>
+
+    <!-- Script de interactividad para abrir y cerrar el menú lateral -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const menuBtn = document.getElementById("menuBtn");
+            const closeBtn = document.getElementById("closeBtn");
+            const sideDrawer = document.getElementById("sideDrawer");
+            const navOverlay = document.getElementById("navOverlay");
+
+            function openMenu() {
+                sideDrawer.classList.add("open");
+                navOverlay.classList.add("open");}
+
+            function closeMenu() {
+                sideDrawer.classList.remove("open");
+                navOverlay.classList.remove("open");}
+
+            menuBtn.addEventListener("click", openMenu);
+            closeBtn.addEventListener("click", closeMenu);
+            navOverlay.addEventListener("click", closeMenu);});
+    </script>
+
+    <!-- Script conectado a MockAPI -->
+    <script src="script.js"></script>
+
+</body>
+</html>
