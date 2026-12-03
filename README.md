@@ -181,3 +181,22 @@ El archivo inicio.js se genera a partir de inicio.ts.
 - Autor: pendiente de verificar.
 - Licencia: pendiente de verificar.
 - Fuente original: pendiente de identificar.
+
+### Optimización de rendimiento en Destinos
+
+Mediante Lighthouse Mobile se detectaron desplazamientos de contenido durante la carga asíncrona de los destinos obtenidos desde MockAPI.
+
+Para solucionar este problema:
+
+- Se establecieron dimensiones explícitas para el logo.
+- Se reservó espacio para las tarjetas dinámicas mediante CSS.
+- Se utilizó el atributo `aria-busy` para aplicar el espacio reservado durante la carga.
+
+El rendimiento medido en Live Server aumentó de 66 a 99 puntos, manteniendo las funcionalidades y el diseño original.
+
+**Resultados de Lighthouse Mobile:**
+
+- Rendimiento: 99.
+- Accesibilidad: 96.
+- Buenas prácticas: 96.
+- SEO: 91.
