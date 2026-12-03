@@ -884,3 +884,99 @@ nav ul {
         flex-direction: column-reverse;
     }
 }
+/* ==========================================
+   FAVORITOS
+   ========================================== */
+#resultado-api article {
+  position: relative;
+}
+
+#resultado-api .boton-favorito {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  color: #8a241f;
+  border: 1px solid #dcd6cb;
+  border-radius: 50%;
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+#resultado-api .boton-favorito:hover,
+#resultado-api .boton-favorito[aria-pressed="true"] {
+  background: #fce8e8;
+}
+
+#resultado-api .boton-ver-ficha {
+  width: 100%;
+  margin: 12px 0 0;
+  background: transparent;
+  color: #2b5329;
+  border: 1px solid #2b5329;
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+#resultado-api .boton-ver-ficha:hover {
+  background: rgba(43, 83, 41, 0.1);
+}
+
+.boton-favorito-ficha {
+  width: 100%;
+  margin: 0 0 12px;
+  padding: 14px;
+  background: transparent;
+  color: #8a241f;
+  border: 1px solid #8a241f;
+  border-radius: 30px;
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+.boton-favorito-ficha[aria-pressed="true"] {
+  background: #fce8e8;
+}
+
+.buscador-rutas .boton-solo-favoritas {
+  background: transparent;
+  color: #8a241f;
+  border: 1px solid #8a241f;
+}
+
+.buscador-rutas .boton-solo-favoritas[aria-pressed="true"] {
+  background: #8a241f;
+  color: #ffffff;
+}
+
+#resultado-api .boton-favorito:focus-visible,
+#resultado-api .boton-ver-ficha:focus-visible,
+.boton-favorito-ficha:focus-visible,
+.boton-solo-favoritas:focus-visible {
+  outline: 3px solid rgba(43, 83, 41, 0.35);
+  outline-offset: 2px;
+}
+/* ==========================================
+   MODO OSCURO: tarjetas, ficha y reserva toman el color del tema
+   ========================================== */
+#resultado-api article,
+#fichaRuta .detalle-ruta,
+#contenedorReserva,
+.sin-resultados {
+  background: transparent !important;
+  color: inherit !important;
+}
+
+#resultado-api article h2,
+#detalleNombre,
+#detalleDescripcion,
+#contenedorReserva h2,
+.reserva-encabezado p,
+.form-reserva label,
+.detalle-contenido li {
+  color: inherit !important;
+}
