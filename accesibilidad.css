@@ -385,6 +385,16 @@ html.modo-oscuro .tarjeta-item {
   background-color: var(--acc-surface);
 }
 
+/* ---------- Contacto ---------- */
+html.modo-oscuro .contacto-formulario {
+  background-color: var(--acc-surface);
+  border-color: var(--acc-border-soft);
+}
+
+html.modo-oscuro .contacto-formulario h2 {
+  color: var(--acc-text);
+}
+
 /* ---------- Destinos ---------- */
 html.modo-oscuro .lista-destinos .tarjeta-destino {
   background-color: var(--acc-surface);
