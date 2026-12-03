@@ -464,3 +464,40 @@ footer {
 #successContacto:empty {
     display: none;
 }
+
+/* ==========================================
+   MODO OSCURO · ajustes propios de Contacto
+   ========================================== */
+html.modo-oscuro .etiqueta-contacto {
+    color: var(--acc-warning);
+}
+
+html.modo-oscuro .dato-icono {
+    background-color: var(--acc-surface-2);
+    color: var(--acc-green);
+}
+
+html.modo-oscuro .form-contacto .campo label,
+html.modo-oscuro .contacto-formulario .campo label {
+    color: var(--acc-text);
+}
+
+html.modo-oscuro .btn-enviar {
+    background-color: var(--acc-primary);
+}
+
+html.modo-oscuro .btn-enviar:hover {
+    background-color: var(--acc-primary-hover);
+}
+
+html.modo-oscuro #warningsContacto {
+    background-color: rgba(255, 157, 150, 0.12);
+    color: var(--acc-danger);
+    border-left-color: var(--acc-danger);
+}
+
+html.modo-oscuro #successContacto {
+    background-color: rgba(150, 217, 144, 0.12);
+    color: var(--acc-green);
+    border-left-color: var(--acc-green);
+}
