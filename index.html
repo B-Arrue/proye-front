@@ -132,7 +132,6 @@
             <li><a href="experiencias.html" class="drawer-link">Experiencias</a></li>
             <li><a href="mapa.html" class="drawer-link">Mapa</a></li>
             <li><a href="ruta.html" class="drawer-link">Ruta</a></li>
-            <li><a href="cultura.html" class="drawer-link">Cultura</a></li>
             <li><a href="informacion.html" class="drawer-link">Información</a></li>
             <li><a href="contacto.html" class="drawer-link">Contacto</a></li>
         </ul>
@@ -499,3 +498,318 @@
 </script>
 </body>
 </html>
+```[cite: 8]
+
+---
+
+### `contacto.html`
+```html
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+      Contacto | EcoRuta Temuco
+    </title>
+    <link rel="stylesheet" href="contacto.css">
+  </head>
+  <body>
+<header>
+        <a href="index.html">
+            <img src="Imagenes/logo.png" alt="Logo de EcoRuta Temuco">
+            <span>EcoRuta Temuco</span>
+        </a>
+
+        <!-- Botón de Menú a la derecha -->
+        <button class="menu-btn" id="menuBtn" aria-label="Abrir menú">
+            Menú ▾
+        </button>
+    </header>
+
+    <!-- Panel Lateral Deslizante -->
+    <div class="nav-overlay" id="navOverlay"></div>
+    <nav class="side-drawer" id="sideDrawer">
+        <div class="drawer-header">
+            <h3>Menú de Navegación</h3>
+            <button class="close-btn" id="closeBtn" aria-label="Cerrar menú">&times;</button>
+        </div>
+        <ul class="drawer-list">
+            <li><a href="index.html" class="drawer-link">Inicio</a></li>
+            <li><a href="destinos.html" class="drawer-link">Destinos</a></li>
+            <li><a href="experiencias.html" class="drawer-link">Experiencias</a></li>
+            <li><a href="mapa.html" class="drawer-link">Mapa</a></li>
+            <li><a href="ruta.html" class="drawer-link">Ruta</a></li>
+            <li><a href="informacion.html" class="drawer-link">Información</a></li>
+            <li><a href="contacto.html" class="drawer-link">Contacto</a></li>
+        </ul>
+    </nav>
+    
+
+<main class="contacto-grid">
+
+    <!-- Columna izquierda: información -->
+    <section class="contacto-info">
+
+        <span class="etiqueta-contacto">CONTACTO</span>
+
+        <h1>Escríbenos</h1>
+
+        <p class="contacto-descripcion">¿Tienes consultas sobre rutas, actividades o quieres sumar tu emprendimiento? Estamos aquí para ayudarte.
+        </p>
+
+        <figure class="contacto-imagen">
+            <img
+                src="imagenes/icalma-araucarias.jpg"
+                alt="Laguna de Icalma rodeada de araucarias"
+            >
+            <figcaption>
+                Foto: Paula Misle,
+                <a href="https://creativecommons.org/licenses/by-sa/3.0/">
+                    CC BY-SA 3.0
+                </a>.
+            </figcaption>
+        </figure>
+
+ <div class="contacto-datos">
+
+    <div class="dato">
+        <span class="dato-icono" aria-hidden="true">
+            <i data-lucide="map-pin"></i>
+        </span>
+        <span>Temuco, Región de La Araucanía, Chile</span>
+    </div>
+
+    <div class="dato">
+        <span class="dato-icono" aria-hidden="true">
+            <i data-lucide="mail"></i>
+        </span>
+        <span>Correo de contacto por definir</span>
+    </div>
+
+    <div class="dato">
+        <span class="dato-icono" aria-hidden="true">
+            <i data-lucide="phone"></i>
+        </span>
+        <span>Teléfono de contacto por definir</span>
+    </div>
+
+</div>
+
+    </section>
+
+    <!-- Columna derecha: formulario -->
+    <section class="contacto-formulario">
+
+        <h2>Enviar mensaje</h2>
+
+        
+<form id="formContacto" class="form-contacto" novalidate>
+
+    <div class="campo">
+        <label for="nombre">
+            <i data-lucide="user" aria-hidden="true"></i>
+            Nombre completo
+        </label>
+
+        <input
+            type="text"
+            id="nombre"
+            name="nombre"
+            placeholder="Escribe tu nombre"
+            autocomplete="name"
+            required
+        >
+    </div>
+
+    <div class="campo">
+        <label for="correo">
+            <i data-lucide="mail" aria-hidden="true"></i>
+            Correo electrónico
+        </label>
+
+        <input
+            type="email"
+            id="correo"
+            name="correo"
+            placeholder="ejemplo@correo.cl"
+            autocomplete="email"
+            required
+        >
+    </div>
+
+    <div class="campo">
+        <label for="asunto">
+            <i data-lucide="message-circle" aria-hidden="true"></i>
+            Asunto
+        </label>
+
+        <select id="asunto" name="asunto" required>
+            <option value="">Selecciona un asunto</option>
+            <option value="ruta">Consulta sobre una ruta</option>
+            <option value="actividades">Actividades turísticas</option>
+            <option value="emprendimiento">Sumar un emprendimiento</option>
+            <option value="sugerencia">Sugerencias</option>
+            <option value="otro">Otro</option>
+        </select>
+    </div>
+
+    <div class="campo">
+        <label for="zona">
+            <i data-lucide="map-pin" aria-hidden="true"></i>
+            Zona de interés
+        </label>
+
+        <select id="zona" name="zona" required>
+            <option value="">Selecciona una zona</option>
+            <option value="temuco">Temuco</option>
+            <option value="cordillera">Zona cordillerana</option>
+            <option value="lacustre">Zona lacustre</option>
+            <option value="costera">Zona costera</option>
+            <option value="otra">Otra zona</option>
+            <option value="general">Sin preferencia</option>
+        </select>
+    </div>
+
+    <div class="campo">
+        <label for="mensaje">
+            <i data-lucide="message-square" aria-hidden="true"></i>
+            Mensaje
+        </label>
+
+        <textarea
+            id="mensaje"
+            name="mensaje"
+            rows="6"
+            maxlength="1000"
+            placeholder="Escribe tu consulta aquí..."
+            required
+        ></textarea>
+    </div>
+
+    <p id="warningsContacto" role="alert"></p>
+
+    <p id="successContacto" role="status"></p>
+
+    <button type="submit" class="btn-enviar">
+        <i data-lucide="send" aria-hidden="true"></i>
+        Enviar mensaje
+    </button>
+
+</form>
+
+    </section>
+
+</main>
+    <footer>
+      <p>
+        EcoRuta Temuco · Proyecto académico de turismo en La Araucanía.
+      </p>
+    </footer>
+    <!-- Script conectado a MockAPI -->
+    <script src="script.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="contacto.js" defer></script>
+
+<script>
+    lucide.createIcons();
+</script>
+  </body>
+</html>
+```[cite: 9]
+
+---
+
+### `destinos.html`
+```html
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+      Destinos | EcoRuta Temuco
+    </title>
+    <link rel="stylesheet" href="destinos.css">
+    <link rel="stylesheet" href="accesibilidad.css">
+    <script src="accesibilidad.js"></script>
+  </head>
+  <body>
+<header>
+        <a href="index.html">
+            <img src="Imagenes/logo.png" alt="Logo de EcoRuta Temuco">
+            <span>EcoRuta Temuco</span>
+        </a>
+
+        <!-- Botón de Menú a la derecha -->
+        <button class="menu-btn" id="menuBtn" aria-label="Abrir menú">
+            Menú ▾
+        </button>
+    </header>
+
+    <!-- Panel Lateral Deslizante -->
+    <div class="nav-overlay" id="navOverlay"></div>
+    <nav class="side-drawer" id="sideDrawer">
+        <div class="drawer-header">
+            <h3>Menú de Navegación</h3>
+            <button class="close-btn" id="closeBtn" aria-label="Cerrar menú">&times;</button>
+        </div>
+        <ul class="drawer-list">
+            <li><a href="index.html" class="drawer-link">Inicio</a></li>
+            <li><a href="destinos.html" class="drawer-link">Destinos</a></li>
+            <li><a href="experiencias.html" class="drawer-link">Experiencias</a></li>
+            <li><a href="mapa.html" class="drawer-link">Mapa</a></li>
+            <li><a href="ruta.html" class="drawer-link">Ruta</a></li>
+            <li><a href="informacion.html" class="drawer-link">Información</a></li>
+            <li><a href="contacto.html" class="drawer-link">Contacto</a></li>
+        </ul>
+    </nav>
+    <main>
+      <section class="destinos-intro" aria-labelledby="titulo-destinos">
+        <p class="eyebrow">La Araucanía, de punta a punta</p>
+        <h1 id="titulo-destinos">
+          Destinos
+        </h1>
+        <p class="intro">
+          Volcanes, bosques de araucarias, lagos, costa y la vida urbana de Temuco conviven en distancias cortas. Estas son las zonas que ordenan el viaje: úsalas para decidir dónde dormir, qué parque visitar y cuánto tiempo destinar a cada paisaje.
+        </p>
+      </section>
+
+      <section class="destinos-zonas" aria-labelledby="titulo-zonas">
+        <div class="seccion-cabecera">
+          <h2 id="titulo-zonas">Tres zonas para empezar</h2>
+          <p>Datos cargados en vivo; si la API no responde, mostramos la misma información guardada en el sitio.</p>
+        </div>
+
+        <!-- Contenedor donde se cargarán los datos dinámicos de MockAPI -->
+        <div class="destinos-api">
+          <p id="estado-destinos" class="estado" role="status" aria-live="polite">Cargando destinos…</p>
+          <div id="lista-destinos" class="lista-destinos" aria-busy="true"></div>
+          <button id="reintentar-destinos" class="boton-reintentar" type="button" hidden>Reintentar</button>
+        </div>
+      </section>
+
+      <section class="destinos-guia" aria-labelledby="titulo-guia">
+        <div class="seccion-cabecera">
+          <h2 id="titulo-guia">Guía para armar tu recorrido</h2>
+          <p>Seis puntos para pasar de la idea al itinerario, sin depender de una agencia.</p>
+        </div>
+
+        <div class="guia-lista">
+          <article class="guia-item">
+            <span class="guia-numero" aria-hidden="true">01</span>
+            <div class="guia-texto">
+              <h3>Temuco, puerta de entrada</h3>
+              <p>La capital regional combina vida urbana y cultura mapuche. La Plaza de Armas, la Feria Pinto y el Museo Regional de La Araucanía ayudan a entender el territorio antes de salir a recorrerlo, y desde aquí parten la mayoría de los viajes hacia el resto de la región.</p>
+            </div>
+            <figure>
+              <img src="Imagenes/destinos/temuco-plaza-armas.jpg" alt="Plaza de Armas de Temuco entre árboles, con bancas y el paseo central" width="1280" height="962" loading="lazy" decoding="async">
+              <figcaption>Foto: LuisCG11 · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Temuco_-_Plaza_de_Armas,_2022_(1).jpg" target="_blank" rel="noopener noreferrer">Commons</a></figcaption>
+            </figure>
+          </article>
+
+          <article class="guia-item">
+            <span class="guia-numero" aria-hidden="true">02</span>
+            <div class="guia-texto">
+              <h3>Pucón y el lago Villarrica</h3>
+              <p>El lago Villarrica y su volcán concentran aventura y descanso: playas de agua dulce, termas y senderos con vista al cráter.
