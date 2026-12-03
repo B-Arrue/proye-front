@@ -179,8 +179,9 @@ article {
   margin-block: 24px;
 }
 
-.destinos {
-  display: block;
+/* Los destinos cargados desde MockAPI ocupan todo el ancho de la sección */
+.destinos-api {
+  grid-column: 1 / -1;
 }
 
 .lista-destinos .tarjeta-destino {

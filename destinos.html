@@ -42,20 +42,77 @@
         </ul>
     </nav>
     <main>
-      <section class="destinos" aria-labelledby="titulo-destinos">
+      <section aria-labelledby="titulo-destinos">
         <h1 id="titulo-destinos">
           Destinos
         </h1>
         <p>
-          Algunas zonas para comenzar a recorrer La Araucanía.
+          La Araucanía reúne volcanes, bosques de araucarias, lagos, costa y la vida urbana de Temuco en distancias cortas. Estas son las zonas para orientar tu viaje y elegir la ruta que mejor se ajuste a tu tiempo.
         </p>
-        <p id="estado-destinos" class="estado" role="status" aria-live="polite">Cargando destinos…</p>
-        <div id="lista-destinos" class="lista-destinos" aria-busy="true"></div>
-        <button id="reintentar-destinos" class="boton-reintentar" type="button" hidden>Reintentar</button>
+
+        <!-- Contenedor donde se cargarán los datos dinámicos de MockAPI -->
+        <div class="destinos-api">
+          <p id="estado-destinos" class="estado" role="status" aria-live="polite">Cargando destinos…</p>
+          <div id="lista-destinos" class="lista-destinos" aria-busy="true"></div>
+          <button id="reintentar-destinos" class="boton-reintentar" type="button" hidden>Reintentar</button>
+        </div>
+
+        <article>
+          <h2>
+            Temuco, puerta de entrada
+          </h2>
+          <p>
+            La capital regional combina vida urbana y cultura mapuche. La Plaza de Armas, la Feria Pinto y el Museo Regional de La Araucanía ayudan a entender el territorio antes de salir a recorrerlo, y desde aquí parten la mayoría de los viajes hacia el resto de la región.
+          </p>
+        </article>
+
+        <article>
+          <h2>
+            Pucón y el lago Villarrica
+          </h2>
+          <p>
+            El lago Villarrica y su volcán concentran aventura y descanso: playas de agua dulce, termas y senderos con vista al cráter. Es una base cómoda para conocer el Parque Nacional Villarrica y practicar rafting en el río Trancura.
+          </p>
+        </article>
+
+        <article>
+          <h2>
+            Altos andinos: Curarrehue, Melipeuco e Icalma
+          </h2>
+          <p>
+            Montañas, araucarias y lagunas de altura. Estos pueblos permiten conocer comunidades locales, caminar por senderos poco transitados y disfrutar de la pesca recreativa en ríos de deshielo.
+          </p>
+        </article>
+
+        <article>
+          <h2>
+            Costa de La Araucanía
+          </h2>
+          <p>
+            Desde Puerto Saavedra hasta Queule, la costa combina playas, dunas y bosques. Es una zona para recorrer sin apuro, probar productos del mar y respetar el trabajo de las comunidades lafkenche.
+          </p>
+        </article>
+
+        <article>
+          <h2>
+            Cómo elegir tu zona
+          </h2>
+          <p>
+            Si buscas trekking y paisajes de montaña, apunta a la Araucanía Andina o Nahuelbuta. Para lagos y termas, la zona Lacustre es la mejor entrada. Si te interesa la cultura y la ciudad, parte por Temuco; si prefieres el mar, sigue la ruta costera.
+          </p>
+        </article>
+
+        <article>
+          <h2>
+            Combina zonas en pocos días
+          </h2>
+          <p>
+            Temuco permite armar un recorrido variado en pocos días: un día de ciudad y feria, otro en Conguillío o Nahuelbuta y un tercero en la costa. Revisa el catálogo de rutas para ajustar distancias y tiempos.
+          </p>
+        </article>
+
         <p>
-          <a href="ruta.html">
-            Revisa las rutas
-          </a>
+          ¿Ya elegiste tu zona? <a href="ruta.html">Revisa las rutas disponibles</a> o <a href="mapa.html">ubícalas en el mapa</a>.
         </p>
       </section>
     </main>
