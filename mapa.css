@@ -13,7 +13,7 @@ a {
 
 /* ==========================================
    CABECERA Y LOGOTIPO (Alineado izquierda/derecha)
-   ========================================== */
+   ================================---------- */
 header {
     background-color: #f4efe6;
     border-bottom: 2px solid #e0e0e0;
@@ -22,8 +22,6 @@ header {
     justify-content: space-between;
     align-items: center;
     width: 100%;
-    max-width: 100%;
-    box-sizing: border-box;
 }
 
 header > a {
@@ -60,13 +58,12 @@ header img {
 
 /* ==========================================
    PANEL LATERAL DESLIZANTE (Drawer)
-   ========================================== */
+   ================================---------- */
 .side-drawer {
     position: fixed;
     top: 0;
     right: -400px; /* Oculto inicialmente fuera de la pantalla */
     width: 350px;
-    max-width: 100vw;
     height: 100%;
     background-color: #f4efe6;
     box-shadow: -5px 0 20px rgba(0, 0, 0, 0.15);
@@ -76,7 +73,6 @@ header img {
     flex-direction: column;
     box-sizing: border-box;
     padding: 2.5rem 2rem;
-    overflow-y: auto;
 }
 
 .side-drawer.open {
@@ -152,7 +148,6 @@ header img {
     opacity: 1;
     visibility: visible;
 }
-
 main {
   max-width: 1000px;
   margin: 30px auto;
@@ -171,24 +166,6 @@ h2 {
 
 .mapa img {
   max-width: none;
-}
-
-figure {
-  margin: 16px 0;
-}
-
-figure img {
-  display: block;
-  width: 100%;
-  max-width: 600px;
-  height: auto;
-  margin: 0 auto;
-}
-
-figcaption {
-  max-width: 600px;
-  margin: 8px auto 0;
-  font-size: 14px;
 }
 
 footer {
@@ -268,6 +245,31 @@ footer {
 .lista-mapa small {
   display: block;
   color: #5d6358;
+}
+
+.boton-info {
+  margin-top: 40px;
+  text-align: center;
+}
+
+.boton-info p {
+  margin: 0 0 16px;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.boton-info a {
+  display: inline-block;
+  padding: 14px 32px;
+  background: #2b5329;
+  color: white;
+  font-size: 18px;
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+.boton-info a:hover {
+  background: #1E3D1B;
 }
 
 @media (min-width: 900px) {

@@ -41,54 +41,149 @@
         </ul>
     </nav>
     <main>
-      <section>
+      <section class="portada">
+        <p class="sobretitulo">La Araucanía · Chile</p>
         <h1>
           Experiencias
         </h1>
-        <p>
-          Ideas para acercarte a la naturaleza y a la vida local de la región.
+        <p class="bajada">
+          Cursos y talleres para aprender, probar y llevarte un pedacito de La Araucanía.
         </p>
-
-        <!-- Contenedor donde se cargarán los datos dinámicos de MockAPI -->
-        <div id="resultado-api"></div>
-
-        <article>
-  <figure>
-    <img src="imagenes/art.jpg" alt="Carteras de cuero repujado, tallados en madera y otras artesanías en un puesto de Temuco">
-    <figcaption>Foto: AUTOR, <a href="LINK_DE_LA_LICENCIA">LICENCIA</a>.</figcaption>
-  </figure>
-  <h2>
-    Talleres de artesanía
-  </h2>
-  <p>
-    Conoce técnicas y oficios tradicionales de La Araucanía, como el trabajo en cuero y en madera.
-  </p>
-</article>
-<article>
-  <figure>
-    <img src="imagenes/comida.png" alt="Alfajores con manjar y azúcar flor, galletas rellenas y merengues sobre una mesa de madera">
-    <figcaption>Foto: AUTOR, <a href="LINK_DE_LA_LICENCIA">LICENCIA</a>.</figcaption>
-  </figure>
-  <h2>
-    Sabores locales
-  </h2>
-  <p>
-    Descubre productos y preparaciones propias de la zona, como alfajores y dulces tradicionales.
-  </p>
-</article>
-        <article>
-          <figure>
-            <img src="imagenes/conguillio-llaima.jpg" alt="Volcán Llaima junto al lago Conguillío">
-            <figcaption>Foto: Mariomxel, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</figcaption>
-          </figure>
-          <h2>
-            Recorridos guiados
-          </h2>
-          <p>
-            Explora senderos y paisajes junto a personas que conocen el territorio.
-          </p>
-        </article>
       </section>
+
+      <div class="contenido">
+        <section aria-labelledby="titulo-cursos">
+          <h2 id="titulo-cursos" class="oculto">
+            Cursos y talleres
+          </h2>
+
+          <div class="barra-filtros">
+            <div id="filtros" role="group" aria-label="Filtrar experiencias por categoría">
+              <button type="button" aria-pressed="true" data-filtro="Todas">Todas</button>
+              <button type="button" aria-pressed="false" data-filtro="Cocina">Cocina</button>
+              <button type="button" aria-pressed="false" data-filtro="Cultura">Cultura</button>
+              <button type="button" aria-pressed="false" data-filtro="Naturaleza">Naturaleza</button>
+            </div>
+            <p id="contador" role="status" aria-live="polite">6 resultados</p>
+          </div>
+
+          <div class="tarjetas">
+            <article class="tarjeta" data-categoria="Cocina">
+              <div class="tarjeta-imagen"><img src="imagenes/Empanada.jpg" alt="Empanadas de horno recién hechas"></div>
+              <div class="tarjeta-cuerpo">
+                <div class="etiquetas">
+                  <span>Cocina</span>
+                  <span>Curso</span>
+                </div>
+                <h3>Cocina chilena</h3>
+                <p>Prepara empanadas de horno, pastel de choclo y pan amasado con ingredientes de la zona.</p>
+                <div class="tarjeta-pie">
+                  <span>3 hrs · Principiante</span>
+                  <span class="incluye">Incluye degustación</span>
+                </div>
+                <p class="credito">Foto: Rjcastillo, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+              </div>
+            </article>
+
+            <article class="tarjeta" data-categoria="Cocina">
+              <div class="tarjeta-imagen"><img src="imagenes/alfajor.jpg" alt="Repostería chilena: alfajores y calzones rotos"></div>
+              <div class="tarjeta-cuerpo">
+                <div class="etiquetas">
+                  <span>Cocina</span>
+                  <span>Curso</span>
+                </div>
+                <h3>Repostería chilena</h3>
+                <p>Aprende a hacer alfajores, calzones rotos y torta mil hojas con manjar.</p>
+                <div class="tarjeta-pie">
+                  <span>2 hrs · Para todos</span>
+                  <span class="incluye">Te llevas lo que preparaste</span>
+                </div>
+                <p class="credito">Foto: AUTOR, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+              </div>
+            </article>
+
+            <article class="tarjeta" data-categoria="Cultura">
+              <div class="tarjeta-imagen"><img src="imagenes/cueca.jpg" alt="Pareja bailando cueca"></div>
+              <div class="tarjeta-cuerpo">
+                <div class="etiquetas">
+                  <span>Cultura</span>
+                  <span>Clase</span>
+                </div>
+                <h3>Clases de cueca</h3>
+                <p>Aprende los pasos básicos y el ritmo de nuestro baile nacional, solo o en pareja.</p>
+                <div class="tarjeta-pie">
+                  <span>1 hr 30 min · Principiante</span>
+                  <span class="incluye">Ideal para grupos y familias</span>
+                </div>
+                <p class="credito">Pintura: Johann Moritz Rugendas, dominio público.</p>
+              </div>
+            </article>
+
+            <article class="tarjeta" data-categoria="Naturaleza">
+              <div class="tarjeta-imagen"><img src="imagenes/nahuelbuta-araucaria.jpg" alt="Araucaria en el Parque Nacional Nahuelbuta"></div>
+              <div class="tarjeta-cuerpo">
+                <div class="etiquetas">
+                  <span>Naturaleza</span>
+                  <span>Salida guiada</span>
+                </div>
+                <h3>Fauna y naturaleza</h3>
+                <p>Sal a reconocer aves, huellas y plantas nativas, y aprende a cuidar el entorno.</p>
+                <div class="tarjeta-pie">
+                  <span>Media jornada · Para todos</span>
+                  <span class="incluye">Primavera y verano</span>
+                </div>
+                <p class="credito">Foto: Roberto Antonio Ancavil Ñ, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>.</p>
+              </div>
+            </article>
+
+            <article class="tarjeta" data-categoria="Cultura">
+              <div class="tarjeta-imagen"><img src="imagenes/Telar_Mapuche.jpg" alt="Telar mapuche con lana de colores"></div>
+              <div class="tarjeta-cuerpo">
+                <div class="etiquetas">
+                  <span>Cultura</span>
+                  <span>Taller</span>
+                </div>
+                <h3>Telar mapuche</h3>
+                <p>Conoce el tejido en lana y haz una pieza pequeña, con respeto por la cultura que lo creó.</p>
+                <div class="tarjeta-pie">
+                  <span>3 hrs · Principiante</span>
+                  <span class="incluye">Te llevas tu pieza</span>
+                </div>
+                <p class="credito">Foto: Esteban Gonzales, dominio público.</p>
+              </div>
+            </article>
+
+            <article class="tarjeta" data-categoria="Naturaleza">
+              <div class="tarjeta-imagen"><img src="imagenes/conguillio-llaima.jpg" alt="Volcán Llaima junto al lago Conguillío"></div>
+              <div class="tarjeta-cuerpo">
+                <div class="etiquetas">
+                  <span>Naturaleza</span>
+                  <span>Taller</span>
+                </div>
+                <h3>Fotografía de paisaje</h3>
+                <p>Aprende a fotografiar volcanes, lagos y bosques de araucarias con tu celular o cámara.</p>
+                <div class="tarjeta-pie">
+                  <span>2 hrs · Para todos</span>
+                  <span class="incluye">Todo el año</span>
+                </div>
+                <p class="credito">Foto: Mariomxel, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <aside class="lateral" aria-labelledby="titulo-como">
+          <h2 id="titulo-como">
+            ¿Cómo participar?
+          </h2>
+          <ol>
+            <li>Elige el curso que más te guste.</li>
+            <li>Revisa la duración y qué incluye.</li>
+            <li>Escríbenos para coordinar tu cupo.</li>
+          </ol>
+          <a href="contacto.html" class="boton-lateral">Contáctanos</a>
+        </aside>
+      </div>
     </main>
     <footer>
       <p>
@@ -118,7 +213,30 @@
             if (navOverlay) navOverlay.addEventListener("click", closeMenu);
         });
     </script>
-    <!-- Script conectado a MockAPI -->
-    <script src="script.js"></script>
+    <!-- Script de filtros -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const botones = document.querySelectorAll("#filtros button");
+            const tarjetas = document.querySelectorAll(".tarjeta");
+            const contador = document.getElementById("contador");
+
+            botones.forEach((boton) => {
+                boton.addEventListener("click", () => {
+                    const filtro = boton.dataset.filtro;
+                    let visibles = 0;
+
+                    botones.forEach((b) => b.setAttribute("aria-pressed", String(b === boton)));
+
+                    tarjetas.forEach((tarjeta) => {
+                        const mostrar = filtro === "Todas" || tarjeta.dataset.categoria === filtro;
+                        tarjeta.hidden = !mostrar;
+                        if (mostrar) visibles++;
+                    });
+
+                    contador.textContent = visibles + (visibles === 1 ? " resultado" : " resultados");
+                });
+            });
+        });
+    </script>
   </body>
 </html>
