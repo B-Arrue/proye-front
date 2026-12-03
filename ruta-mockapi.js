@@ -1,22 +1,23 @@
 (function () {
   const API_URL = "https://6aeb77f6ee39618d7bf85ccd.mockapi.io/ruta";
-  function resolverImagen(rutaImagen) {
+function resolverImagen(rutaImagen) {
     if (typeof rutaImagen !== "string") {
         return "";
     }
 
     const ruta = rutaImagen.trim().replace(/\\/g, "/");
 
-    if (/^https?:\/\//i.test(ruta)) {
-        return ruta;
-    }
-
-    const nombre = ruta.split("/").pop().toLowerCase();
+    const nombre = ruta
+        .split(/[?#]/)[0]
+        .split("/")
+        .pop()
+        .toLowerCase();
 
     const imagenes = {
         "araucarias.jpg": "Imagenes/araucarias.jpg",
         "ensenada.jpeg": "Imagenes/ensenada.jpeg",
         "lonquimay.jpeg": "Imagenes/lonquimay.jpeg",
+        "mapuche.jpeg": "Imagenes/mapuche.jpeg",
         "piedra-aguila.png": "Imagenes/piedra-aguila.png",
         "ruta-lagos.jpg": "Imagenes/ruta-lagos.jpg",
         "sendero-litoral.jpeg": "Imagenes/sendero-litoral.jpeg",
@@ -29,7 +30,15 @@
         "nahuelbuta-atardecer.jpg": "Imagenes/destinos/nahuelbuta-atardecer.jpg"
     };
 
-    return imagenes[nombre] || ruta.replace(/^\/?(proye-front\/)?\//, "");
+    if (imagenes[nombre]) {
+        return imagenes[nombre];
+    }
+
+    if (/^https?:\/\//i.test(ruta)) {
+        return ruta;
+    }
+
+    return ruta.replace(/^\/?(proye-front\/)?/, "");
 }
 
   const CLAVE_FAVORITOS = "ecoruta:favoritos";
