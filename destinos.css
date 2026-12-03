@@ -268,6 +268,14 @@ main {
   color: #7a6a52;
 }
 
+figcaption a {
+  color: #2b5329;
+}
+
+figcaption a:hover {
+  color: #1e3d1b;
+}
+
 .zona-texto {
   max-width: 46ch;
 }
@@ -353,6 +361,13 @@ main {
 .guia-item figure {
   grid-area: figura;
   margin: 0;
+}
+
+.guia-item figcaption {
+  margin-top: 6px;
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: #7a6a52;
 }
 
 .guia-item img {
@@ -499,7 +514,8 @@ html.modo-oscuro .zona-texto p,
 html.modo-oscuro .guia-texto p,
 html.modo-oscuro .seccion-cabecera p,
 html.modo-oscuro .eyebrow,
-html.modo-oscuro .tarjeta-destino figcaption {
+html.modo-oscuro .tarjeta-destino figcaption,
+html.modo-oscuro .guia-item figcaption {
   color: var(--acc-text-2);
 }
 
