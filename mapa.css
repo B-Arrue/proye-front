@@ -148,6 +148,7 @@ header img {
     opacity: 1;
     visibility: visible;
 }
+
 main {
   max-width: 1000px;
   margin: 30px auto;
@@ -219,16 +220,21 @@ footer {
   max-height: 300px;
   margin: 0;
   padding: 0;
+  overflow-x: hidden;
   overflow-y: auto;
   list-style: none;
   background: white;
   border: 1px solid #d8d0bf;
 }
 
-.lista-mapa button {
+.lista-mapa li {
+  position: relative;
+}
+
+.lista-mapa li > button:first-child {
   display: block;
   width: 100%;
-  padding: 10px 14px;
+  padding: 10px 44px 10px 14px;
   border: 0;
   border-bottom: 1px solid #eae4d8;
   background: white;
@@ -238,13 +244,53 @@ footer {
   cursor: pointer;
 }
 
-.lista-mapa button:hover {
+.lista-mapa li > button:first-child:hover {
   background: #eae4d8;
 }
 
 .lista-mapa small {
   display: block;
   color: #5d6358;
+}
+
+/* ==========================================
+   FAVORITOS: corazón chico, sin fondo ni borde
+   ========================================== */
+.lista-mapa .boton-favorito,
+.leaflet-popup-content .boton-favorito {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-block;
+  width: auto;
+  padding: 2px 4px;
+  color: #d64545;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* En la lista: arriba a la derecha de cada ruta */
+.lista-mapa .boton-favorito {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+
+/* En el popup: al lado de "Cómo llegar" */
+.leaflet-popup-content .boton-favorito {
+  margin-left: 10px;
+  vertical-align: middle;
+}
+
+.lista-mapa .boton-favorito:hover,
+.leaflet-popup-content .boton-favorito:hover {
+  transform: scale(1.2);
+}
+
+.lista-mapa .boton-favorito:focus-visible,
+.leaflet-popup-content .boton-favorito:focus-visible {
+  outline: 2px solid #d64545;
+  outline-offset: 2px;
 }
 
 .boton-info {
