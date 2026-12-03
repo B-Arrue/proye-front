@@ -1,3 +1,12 @@
+declare const L: any;
+declare namespace L {
+  type Map = any;
+  type LayerGroup = any;
+  type Marker = any;
+  type DivIcon = any;
+  type FitBoundsOptions = any;
+} 
+
 (function (): void {
   type Categoria = "Trekking" | "Senderismo" | "Ciclismo" | "Cultural" | "Kayak" | "Expedición";
   type FiltroCategoria = Categoria | "Todas";
