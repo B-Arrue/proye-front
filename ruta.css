@@ -1,48 +1,47 @@
-
 body {
   font-family: Arial, sans-serif;
   background: #f4efe6;
   color: #292d26;
+  margin: 0;
 }
 
-form
-  {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    padding: 16px;
-    background-color: #f4efe6;
-    border-radius: 8px;
-    align-items: center;
-    padding: 16px;
-  }
-  
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  background-color: #f4efe6;
+  border-radius: 8px;
+  align-items: center;
+}
+
 form label {
-    font-weight: bold;
-    color: #4f6038;
-    display: block;
-    margin-bottom: 8px;
-  }
+  font-weight: bold;
+  color: #4f6038;
+  display: block;
+  margin-bottom: 8px;
+}
 
-  form input {
-    padding: 10px;
-    margin-bottom: 16px;
-    border-radius: 5px;
-   border: none
-  }
+form input {
+  padding: 10px;
+  margin-bottom: 16px;
+  border-radius: 5px;
+  border: none;
+}
 
-  button {
-    padding: 10px 25px;
-    background-color: #2b5329;
-    color:#f4efe6;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    margin-bottom: 16px;
-  }
+button {
+  padding: 10px 25px;
+  background-color: #2b5329;
+  color: #f4efe6;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-bottom: 16px;
+}
+
 /* ==========================================
    CABECERA Y LOGOTIPO (Alineado izquierda/derecha)
-   ================================---------- */
+   ========================================== */
 header {
     background-color: #f4efe6;
     border-bottom: 2px solid #e0e0e0;
@@ -51,6 +50,8 @@ header {
     justify-content: space-between;
     align-items: center;
     width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
 }
 
 header > a {
@@ -87,12 +88,13 @@ header img {
 
 /* ==========================================
    PANEL LATERAL DESLIZANTE (Drawer)
-   ================================---------- */
+   ========================================== */
 .side-drawer {
     position: fixed;
     top: 0;
     right: -400px; /* Oculto inicialmente fuera de la pantalla */
     width: 350px;
+    max-width: 100vw;
     height: 100%;
     background-color: #f4efe6;
     box-shadow: -5px 0 20px rgba(0, 0, 0, 0.15);
@@ -102,6 +104,7 @@ header img {
     flex-direction: column;
     box-sizing: border-box;
     padding: 2.5rem 2rem;
+    overflow-y: auto;
 }
 
 .side-drawer.open {
@@ -177,6 +180,7 @@ header img {
     opacity: 1;
     visibility: visible;
 }
+
 main {
     width: 100%;
     max-width: 1200px;
@@ -230,10 +234,9 @@ footer {
   width: 100%;
   margin: 0 auto;
   height: 260px;
-  object-fit: auto;
+  object-fit: cover;
   border-radius: 12px;
 }
-
 
 li {
   list-style: none;
@@ -245,10 +248,6 @@ li {
     display: flex;
     justify-content: space-between;
     align-items: center;
-  }
-
-  nav ul {
-    display: flex;
   }
 
   article {
@@ -265,30 +264,13 @@ li {
   max-width: 1200px;
 }
 
-.warnings {
-  width: 200px;
-  text-align: center;
-  margin:auto;
-  color: rgb(160, 128, 128);
-  padding-top: 20px;
-}
-
-.success {
-display: inline-block;
-  width: 200px;
-  text-align: center;
-  margin:auto;
-  color: rgb(55, 73, 42);
-  padding-top: 20px;
-}
-
-FORM select, FORM textarea {
-    width: 100%;
+form select,
+form textarea {
+  width: 100%;
   padding: 10px;
-    margin-bottom: 16px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-   border: none
+  margin-bottom: 16px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
 }
 
 .grid-rutas ul {
@@ -521,18 +503,6 @@ nav ul {
   }
 }
 
-body {
-    margin: 0;
-}
-
-header {
-    box-sizing: border-box;
-}
-
-.side-drawer {
-    max-width: 100%;
-}
-
 /* Cuadrícula del catálogo */
 
 #resultado-api {
@@ -651,66 +621,7 @@ header {
     border-bottom: 1px solid #eae4d8;
 }
 
-/* Formulario de reserva */
-
-#contenedorReserva {
-    max-width: 650px;
-    margin: 30px auto;
-    padding: 30px;
-    background: white;
-    border: 1px solid #dcd6cb;
-    border-radius: 16px;
-    box-sizing: border-box;
-}
-
-#contenedorReserva h2 {
-    color: #1E3D1B;
-    margin-bottom: 25px;
-}
-
-#form {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    width: 100%;
-    margin: 0;
-}
-
-.form-reserva .campo {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.form-reserva label {
-    color: #1E3D1B;
-    font-weight: bold;
-}
-
-.form-reserva input {
-    width: 100%;
-    padding: 14px;
-    background: #f4efe6;
-    border: 1px solid #dcd6cb;
-    border-radius: 8px;
-    font-family: inherit;
-    font-size: 1rem;
-    box-sizing: border-box;
-}
-
-.form-reserva input:focus {
-    outline: 2px solid #2b5329;
-    outline-offset: 2px;
-}
-
-.form-reserva input[readonly] {
-    background: #eae4d8;
-}
-
-/* Botones */
-
-#abrirReserva,
-#form button[type="submit"] {
+#abrirReserva {
     width: 100%;
     padding: 14px;
     border: none;
@@ -722,37 +633,8 @@ header {
     cursor: pointer;
 }
 
-#abrirReserva:hover,
-#form button[type="submit"]:hover {
+#abrirReserva:hover {
     background: #1E3D1B;
-}
-
-#cancelarReserva {
-    padding: 12px;
-    border: 1px solid #2b5329;
-    border-radius: 30px;
-    background: transparent;
-    color: #2b5329;
-    cursor: pointer;
-}
-
-#form button:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-}
-
-/* Mensajes */
-
-#warnings {
-    color: #a52d2d;
-    white-space: pre-line;
-    margin: 0;
-}
-
-#success {
-    color: #2b5329;
-    text-align: center;
-    font-weight: bold;
 }
 
 /* Mantener ocultos los elementos */
@@ -761,15 +643,14 @@ header {
     display: none !important;
 }
 
-/* Diseño responsive sisi ulala */
+/* Diseño responsive */
 
 @media (max-width: 600px) {
     #detalleImagen {
         height: 200px;
     }
 
-    .detalle-contenido,
-    #contenedorReserva {
+    .detalle-contenido {
         padding: 20px;
     }
 }
@@ -789,6 +670,7 @@ header {
     text-align: left;
     width: 100%;
     box-sizing: border-box;
+    margin: 0;
 }
 
 #warnings:empty {
@@ -811,7 +693,6 @@ header {
 #success:empty {
     display: none;
 }
-
 
 /* ==========================================
    DISEÑO DEL FORMULARIO DE RESERVA
@@ -873,23 +754,36 @@ header {
     flex-direction: column;
     gap: 22px;
     width: 100%;
+    max-width: none;
     margin: 0;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+    border: none;
+    box-sizing: border-box;
+    align-items: stretch;
+    text-align: left;
 }
 
 .form-reserva .campo {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    align-items: stretch;
+    width: 100%;
+    gap: 8px;
     margin: 0;
 }
 
 .form-reserva label {
     display: flex;
     align-items: center;
+    justify-content: flex-start;
     gap: 8px;
     color: #1E3D1B;
     font-size: 0.95rem;
     font-weight: bold;
+    text-align: left;
+    margin: 0;
 }
 
 .form-reserva label svg {
@@ -901,6 +795,8 @@ header {
 
 .form-reserva input {
     width: 100%;
+    max-width: none;
+    min-width: 0;
     padding: 14px;
     margin: 0;
     background-color: #f4efe6;
@@ -928,11 +824,15 @@ header {
 
 .reserva-botones {
     display: flex;
+    width: 100%;
     gap: 12px;
     margin-top: 5px;
 }
 
 #form .reserva-botones button {
+    width: auto;
+    max-width: none;
+    margin: 0;
     padding: 14px;
     border-radius: 30px;
     font-family: inherit;
@@ -964,6 +864,11 @@ header {
     background: #eae4d8;
 }
 
+#form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
 /* Diseño para celulares */
 
 @media (max-width: 600px) {
@@ -978,60 +883,4 @@ header {
     .reserva-botones {
         flex-direction: column-reverse;
     }
-}
-/* Corrección de estilos heredados del formulario */
-
-#contenedorReserva #form {
-    background: transparent;
-    box-shadow: none;
-    border: none;
-    padding: 0;
-    margin: 0;
-    width: 100%;
-    max-width: none;
-    box-sizing: border-box;
-    align-items: stretch;
-    text-align: left;
-}
-
-#form .campo {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    width: 100%;
-    margin: 0;
-    gap: 8px;
-}
-
-#form .campo label {
-    text-align: left;
-    justify-content: flex-start;
-    margin: 0;
-}
-
-#form .campo input {
-    width: 100%;
-    max-width: none;
-    min-width: 0;
-    box-sizing: border-box;
-}
-
-#form .reserva-botones {
-    display: flex;
-    width: 100%;
-    gap: 12px;
-}
-
-#form .reserva-botones button {
-    width: auto;
-    margin: 0;
-    max-width: none;
-}
-
-#form #cancelarReserva {
-    flex: 1;
-}
-
-#form button[type="submit"] {
-    flex: 2;
 }

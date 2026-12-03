@@ -8,7 +8,7 @@ body {
 
 /* ==========================================
    CABECERA Y LOGOTIPO (Alineado izquierda/derecha)
-   ================================---------- */
+   ========================================== */
 header {
     background-color: #f4efe6;
     border-bottom: 2px solid #e0e0e0;
@@ -17,6 +17,8 @@ header {
     justify-content: space-between;
     align-items: center;
     width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
 }
 
 header > a {
@@ -53,12 +55,13 @@ header img {
 
 /* ==========================================
    PANEL LATERAL DESLIZANTE (Drawer)
-   ================================---------- */
+   ========================================== */
 .side-drawer {
     position: fixed;
     top: 0;
     right: -400px; /* Oculto inicialmente fuera de la pantalla */
     width: 350px;
+    max-width: 100vw;
     height: 100%;
     background-color: #f4efe6;
     box-shadow: -5px 0 20px rgba(0, 0, 0, 0.15);
@@ -68,6 +71,7 @@ header img {
     flex-direction: column;
     box-sizing: border-box;
     padding: 2.5rem 2rem;
+    overflow-y: auto;
 }
 
 .side-drawer.open {
@@ -143,6 +147,7 @@ header img {
     opacity: 1;
     visibility: visible;
 }
+
 main {
   max-width: 1000px;
   margin: 30px auto;
@@ -190,15 +195,10 @@ footer {
     align-items: center;
   }
 
-  nav ul {
-    display: flex;
-  }
-
   article {
     width: 28%;
   }
 }
-
 
 /*contacto.css*/
 
@@ -283,6 +283,12 @@ footer {
     flex-shrink: 0;
 }
 
+.dato-icono svg {
+    width: 20px;
+    height: 20px;
+    stroke-width: 1.8;
+}
+
 /* Columna derecha */
 
 .contacto-formulario {
@@ -334,68 +340,6 @@ footer {
     outline-offset: 2px;
 }
 
-/* Botón de envío */
-
-.btn-enviar {
-    width: 100%;
-    padding: 16px;
-    background-color: #2b5329;
-    color: white;
-    border: none;
-    border-radius: 30px;
-    font-size: 1rem;
-    font-weight: bold;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-}
-
-.btn-enviar:hover {
-    background-color: #1E3D1B;
-}
-
-/* Ajustes de cabecera y menú */
-
-header {
-    box-sizing: border-box;
-}
-
-.side-drawer {
-    max-width: 100%;
-    overflow-y: auto;
-}
-
-/* Diseño adaptable */
-
-@media (max-width: 768px) {
-
-    .contacto-grid {
-        grid-template-columns: 1fr;
-        gap: 30px;
-        margin: 30px auto;
-        padding: 0 10px;
-    }
-
-    .contacto-info h1 {
-        font-size: 2.2rem;
-    }
-
-    .contacto-imagen img {
-        height: 200px;
-    }
-
-    .contacto-formulario {
-        padding: 20px;
-    }
-
-    header {
-        padding: 10px;
-    }
-}
-.dato-icono svg {
-    width: 20px;
-    height: 20px;
-    stroke-width: 1.8;
-}
 /* Campos e iconos del formulario */
 
 .form-contacto .campo label {
@@ -432,16 +376,65 @@ header {
     outline-offset: 2px;
 }
 
+/* Botón de envío */
+
 .btn-enviar {
+    width: 100%;
+    padding: 16px;
+    background-color: #2b5329;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
+    transition: background-color 0.3s ease;
+}
+
+.btn-enviar:hover {
+    background-color: #1E3D1B;
 }
 
 .btn-enviar svg {
     width: 18px;
     height: 18px;
+}
+
+.btn-enviar:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* Diseño adaptable */
+
+@media (max-width: 768px) {
+
+    .contacto-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        margin: 30px auto;
+        padding: 0 10px;
+    }
+
+    .contacto-info h1 {
+        font-size: 2.2rem;
+    }
+
+    .contacto-imagen img {
+        height: 200px;
+    }
+
+    .contacto-formulario {
+        padding: 20px;
+    }
+
+    header {
+        padding: 10px;
+    }
 }
 
 /* Mensajes de error */
@@ -470,8 +463,4 @@ header {
 #warningsContacto:empty,
 #successContacto:empty {
     display: none;
-}
-.btn-enviar:disabled {
-    opacity: 0.65;
-    cursor: not-allowed;
 }
