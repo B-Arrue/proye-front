@@ -49,7 +49,7 @@ const retryButton = document.querySelector("#reintentar-destinos");
 function renderDestinations(destinations) {
   const fragment = document.createDocumentFragment();
 
-  for (const destination of destinations) {
+  destinations.forEach((destination, index) => {
     const card = document.createElement("article");
     card.className = "tarjeta-destino";
 
@@ -81,14 +81,23 @@ function renderDestinations(destinations) {
       figure.append(caption);
     }
 
-    const title = document.createElement("h2");
+    const text = document.createElement("div");
+    text.className = "zona-texto";
+
+    const number = document.createElement("span");
+    number.className = "zona-numero";
+    number.setAttribute("aria-hidden", "true");
+    number.textContent = String(index + 1).padStart(2, "0");
+
+    const title = document.createElement("h3");
     title.textContent = destination.nombre;
     const description = document.createElement("p");
     description.textContent = destination.descripcion;
 
-    card.append(figure, title, description);
+    text.append(number, title, description);
+    card.append(figure, text);
     fragment.append(card);
-  }
+  });
 
   listElement.replaceChildren(fragment);
 }

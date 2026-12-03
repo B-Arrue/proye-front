@@ -144,59 +144,110 @@ header img {
 }
 
 main {
-  max-width: 1000px;
-  margin: 30px auto;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding-bottom: 56px;
 }
 
-h1,
-h2 {
-  color: #2b5329;
+/* ==========================================
+   PRESENTACIÓN EDITORIAL
+   ================================---------- */
+.destinos-intro {
+  padding: 48px 0 32px;
+  margin-bottom: 40px;
+  border-bottom: 1px solid #ddd5c6;
 }
 
-section {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 16px;
+.eyebrow {
+  margin: 0 0 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #7a6a52;
 }
 
-section > h1,
-section > h1 + p,
-section > p:last-child {
-  grid-column: 1 / -1;
+.destinos-intro h1 {
+  margin: 0 0 18px;
+  font-family: Recoleta, Georgia, "Times New Roman", serif;
+  font-size: clamp(2.6rem, 7vw, 4.2rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #1e3d1b;
 }
 
-article {
-  background: white;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+.destinos-intro .intro {
+  max-width: 62ch;
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.7;
+  color: #55503f;
 }
 
-/* Las tarjetas informativas usan el mismo formato que las de MockAPI */
-section > article {
-  padding: 16px;
+/* ==========================================
+   ENCABEZADO DE SECCIÓN
+   ================================---------- */
+.seccion-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-bottom: 8px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #2b5329;
 }
 
-section > article img {
-  border-radius: 6px;
+.seccion-cabecera h2 {
+  margin: 0;
+  font-family: Recoleta, Georgia, "Times New Roman", serif;
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  color: #1e3d1b;
+}
+
+.seccion-cabecera p {
+  margin: 0;
+  max-width: 42ch;
+  font-size: 0.95rem;
+  color: #6b6254;
+}
+
+/* ==========================================
+   ZONAS · FILAS HORIZONTALES ALTERNADAS
+   (distinto del catálogo de tarjetas de rutas)
+   ================================---------- */
+.destinos-zonas,
+.destinos-guia {
+  margin-bottom: 48px;
+}
+
+.destinos-api {
+  margin-top: 20px;
 }
 
 .lista-destinos {
+  display: flex;
+  flex-direction: column;
+}
+
+.tarjeta-destino {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 16px;
-  margin-block: 24px;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 36px;
+  padding: 28px 0;
+  border-bottom: 1px solid #ddd5c6;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
 }
 
-/* Los destinos cargados desde MockAPI ocupan todo el ancho de la sección */
-.destinos-api {
-  grid-column: 1 / -1;
+.tarjeta-destino:last-child {
+  border-bottom: 0;
 }
 
-.lista-destinos .tarjeta-destino {
-  width: auto;
-  margin: 0;
-  padding: 16px;
+.tarjeta-destino:nth-child(even) figure {
+  order: 2;
 }
 
 .tarjeta-destino figure {
@@ -205,17 +256,186 @@ section > article img {
 
 .tarjeta-destino img {
   display: block;
-  border-radius: 6px;
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 14px;
 }
 
-.tarjeta-destino h2 {
-  margin-bottom: 8px;
+.tarjeta-destino figcaption {
+  margin-top: 8px;
+  font-size: 0.78rem;
+  color: #7a6a52;
 }
 
-.tarjeta-destino p {
-  line-height: 1.5;
+.zona-texto {
+  max-width: 46ch;
 }
 
+.zona-numero {
+  display: block;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2.6rem;
+  line-height: 1;
+  color: #a5d6a7;
+}
+
+.zona-texto h3 {
+  margin: 8px 0 10px;
+  font-family: Recoleta, Georgia, "Times New Roman", serif;
+  font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+  line-height: 1.15;
+  color: #1e3d1b;
+}
+
+.zona-texto p {
+  margin: 0;
+  line-height: 1.7;
+  color: #55503f;
+}
+
+/* ==========================================
+   GUÍA NUMERADA
+   ================================---------- */
+.guia-lista {
+  display: flex;
+  flex-direction: column;
+  margin-top: 8px;
+}
+
+.guia-item {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) 280px;
+  grid-template-areas: "num texto figura";
+  align-items: center;
+  gap: 28px;
+  padding: 26px 0;
+  border-bottom: 1px solid #ddd5c6;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.guia-item:last-child {
+  border-bottom: 0;
+}
+
+.guia-item:nth-child(even) {
+  grid-template-columns: 64px 280px minmax(0, 1fr);
+  grid-template-areas: "num figura texto";
+}
+
+.guia-numero {
+  grid-area: num;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.9rem;
+  color: #2b5329;
+  opacity: 0.45;
+}
+
+.guia-texto {
+  grid-area: texto;
+}
+
+.guia-texto h3 {
+  margin: 0 0 8px;
+  font-family: Recoleta, Georgia, "Times New Roman", serif;
+  font-size: 1.35rem;
+  color: #1e3d1b;
+}
+
+.guia-texto p {
+  margin: 0;
+  line-height: 1.7;
+  color: #55503f;
+}
+
+.guia-item figure {
+  grid-area: figura;
+  margin: 0;
+}
+
+.guia-item img {
+  display: block;
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* ==========================================
+   CIERRE CON LLAMADO A LA ACCIÓN
+   ================================---------- */
+.destinos-cierre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 36px 40px;
+  border-radius: 16px;
+  background: #1e3d1b;
+}
+
+.destinos-cierre h2 {
+  margin: 0 0 8px;
+  font-family: Recoleta, Georgia, "Times New Roman", serif;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  color: #f4efe6;
+}
+
+.destinos-cierre p {
+  margin: 0;
+  max-width: 52ch;
+  line-height: 1.6;
+  color: #dfe7d8;
+}
+
+.destinos-cierre .acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: #f4efe6;
+  color: #1e3d1b;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.boton:hover {
+  background: #ffffff;
+  text-decoration: none;
+}
+
+.boton-secundario {
+  background: transparent;
+  color: #f4efe6;
+  border: 1px solid rgba(244, 239, 230, 0.65);
+}
+
+.boton-secundario:hover {
+  background: rgba(244, 239, 230, 0.12);
+  color: #ffffff;
+}
+
+.boton:focus-visible,
+.boton-reintentar:focus-visible {
+  outline: 3px solid #a5d6a7;
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   ESTADO DE LA API
+   ================================---------- */
 .estado {
   min-height: 1.5em;
   line-height: 1.5;
@@ -234,7 +454,7 @@ section > article img {
   border: 0;
   border-radius: 6px;
   background: #2b5329;
-  color: #fff;
+  color: #ffffff;
   font: inherit;
   cursor: pointer;
   min-height: 44px;
@@ -244,42 +464,113 @@ section > article img {
   background: #1e3d1d;
 }
 
-article img {
-  display: block;
-  width: 100%;
-  height: 180px;
-  object-fit: cover;
-}
-
-figure {
-  margin: 0;
-}
-
-figcaption {
-  padding: 6px 16px;
-  font-size: 13px;
-}
-
-article h2,
-article p {
-  margin: 12px 16px;
-}
-
 footer {
   padding: 16px;
   text-align: center;
   background: #eae4d8;
 }
 
-@media (min-width: 600px) {
-  .lista-destinos {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+/* ==========================================
+   MODO OSCURO
+   ================================---------- */
+html.modo-oscuro .destinos-intro,
+html.modo-oscuro .destinos-zonas,
+html.modo-oscuro .destinos-guia,
+html.modo-oscuro .tarjeta-destino,
+html.modo-oscuro .guia-item {
+  background: transparent;
 }
 
-@media (min-width: 900px) {
-  .lista-destinos {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+html.modo-oscuro .destinos-intro,
+html.modo-oscuro .tarjeta-destino,
+html.modo-oscuro .guia-item {
+  border-color: var(--acc-border-soft);
+}
+
+html.modo-oscuro .destinos-intro h1,
+html.modo-oscuro .seccion-cabecera h2,
+html.modo-oscuro .zona-texto h3,
+html.modo-oscuro .guia-texto h3 {
+  color: var(--acc-text);
+}
+
+html.modo-oscuro .destinos-intro .intro,
+html.modo-oscuro .zona-texto p,
+html.modo-oscuro .guia-texto p,
+html.modo-oscuro .seccion-cabecera p,
+html.modo-oscuro .eyebrow,
+html.modo-oscuro .tarjeta-destino figcaption {
+  color: var(--acc-text-2);
+}
+
+html.modo-oscuro .destinos-cierre {
+  background: #132117;
+  border: 1px solid var(--acc-border);
+}
+
+html.modo-oscuro .destinos-cierre h2 {
+  color: var(--acc-text);
+}
+
+html.modo-oscuro .destinos-cierre p {
+  color: var(--acc-text-2);
+}
+
+html.modo-oscuro .boton {
+  background: var(--acc-text);
+  color: var(--acc-bg);
+}
+
+html.modo-oscuro .boton-secundario {
+  background: transparent;
+  color: var(--acc-text);
+  border-color: var(--acc-border);
+}
+
+/* ==========================================
+   RESPONSIVE
+   ================================---------- */
+@media (max-width: 820px) {
+  .destinos-intro {
+    padding-top: 32px;
+  }
+
+  .tarjeta-destino,
+  .guia-item,
+  .guia-item:nth-child(even) {
+    grid-template-columns: 1fr;
+    grid-template-areas: none;
+    gap: 16px;
+  }
+
+  .tarjeta-destino:nth-child(even) figure {
+    order: 0;
+  }
+
+  .tarjeta-destino img {
+    height: 240px;
+  }
+
+  .guia-numero,
+  .guia-texto,
+  .guia-item figure {
+    grid-area: auto;
+  }
+
+  .guia-item figure {
+    order: 1;
+  }
+
+  .guia-texto {
+    order: 2;
+  }
+
+  .guia-item img {
+    height: 200px;
+  }
+
+  .destinos-cierre {
+    padding: 28px 24px;
   }
 }
 
