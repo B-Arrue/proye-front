@@ -35,3 +35,10 @@ Se presentan con recorte visual mediante CSS.
 
 Licencia:
 https://creativecommons.org/licenses/by-sa/4.0/
+
+## Fotografías de la guía turística de Destinos
+
+Las fuentes, autores, licencias y adaptaciones de las
+fotografías de la guía turística se encuentran en:
+
+[Fuentes de Destinos](Imagenes/destinos/FUENTES.md)

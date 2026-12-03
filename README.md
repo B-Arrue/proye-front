@@ -129,3 +129,55 @@ El equipo es responsable del contenido final y debe poder explicar y modificar e
 - Créditos de las fotografías: [FUENTES.md](FUENTES.md)
 - Tablero Kanban: [Trello](https://trello.com/invite/b/6a8df24094a3e2de28389bb0/ATTIf2bcaccf28ab811e33c205cac65963163379A6E2)
 - Tablero de registros: [Trello](https://trello.com/invite/b/6a84bee572cdaf6da933fcd6/ATTI904d89c0069105f76779ad2c3ae530926526136B/mi-tablero-de-trello)
+
+
+
+## Compilación de Destinos con TypeScript
+
+La página de Destinos utiliza TypeScript para definir la
+estructura de los datos, validar las respuestas de MockAPI
+y detectar errores de tipos durante el desarrollo.
+
+### Requisitos
+
+- Node.js
+- npm
+
+### Instalar dependencias
+
+npm ci
+
+### Compilar Destinos con TypeScript 6
+
+npx tsc destinos.ts --ignoreConfig --strict --target ES2020 --module ES2020 --lib DOM,DOM.Iterable,ES2020 --noEmitOnError
+
+En PowerShell, si la ejecución de scripts está restringida,
+utilizar npx.cmd en lugar de npx.
+
+El archivo destinos.js se genera a partir de destinos.ts
+y es utilizado directamente por destinos.html.
+
+Las modificaciones futuras deben realizarse en destinos.ts
+y posteriormente volver a compilar el archivo.
+
+### Compilar Inicio
+
+npx tsc inicio.ts --ignoreConfig --strict --target ES2020 --module ES2020 --lib DOM,DOM.Iterable,ES2020 --noEmitOnError
+
+El archivo inicio.js se genera a partir de inicio.ts.
+
+## Fotografías de los banners
+
+### Banner-rutasaa.jpg
+
+- Archivo: Imagenes/Banner-rutasaa.jpg
+- Autor: pendiente de verificar.
+- Licencia: pendiente de verificar.
+- Fuente original: pendiente de identificar.
+
+### banner-rutas.jpg
+
+- Archivo: Imagenes/banner-rutas.jpg
+- Autor: pendiente de verificar.
+- Licencia: pendiente de verificar.
+- Fuente original: pendiente de identificar.
