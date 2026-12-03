@@ -1,5 +1,36 @@
 (function () {
   const API_URL = "https://6aeb77f6ee39618d7bf85ccd.mockapi.io/ruta";
+  function resolverImagen(rutaImagen) {
+    if (typeof rutaImagen !== "string") {
+        return "";
+    }
+
+    const ruta = rutaImagen.trim().replace(/\\/g, "/");
+
+    if (/^https?:\/\//i.test(ruta)) {
+        return ruta;
+    }
+
+    const nombre = ruta.split("/").pop().toLowerCase();
+
+    const imagenes = {
+        "araucarias.jpg": "Imagenes/araucarias.jpg",
+        "ensenada.jpeg": "Imagenes/ensenada.jpeg",
+        "lonquimay.jpeg": "Imagenes/lonquimay.jpeg",
+        "piedra-aguila.png": "Imagenes/piedra-aguila.png",
+        "ruta-lagos.jpg": "Imagenes/ruta-lagos.jpg",
+        "sendero-litoral.jpeg": "Imagenes/sendero-litoral.jpeg",
+        "volcan-llaima.jpg": "Imagenes/volcan-llaima.jpg",
+        "conguillio-llaima.jpg": "imagenes/conguillio-llaima.jpg",
+        "icalma-araucarias.jpg": "imagenes/icalma-araucarias.jpg",
+        "nahuelbuta-araucaria.jpg": "imagenes/nahuelbuta-araucaria.jpg",
+        "volcan-lonquimay-nieve.jpg": "Imagenes/destinos/volcan-lonquimay-nieve.jpg",
+        "volcan-villarrica-lago.jpg": "Imagenes/destinos/volcan-villarrica-lago.jpg",
+        "nahuelbuta-atardecer.jpg": "Imagenes/destinos/nahuelbuta-atardecer.jpg"
+    };
+
+    return imagenes[nombre] || ruta.replace(/^\/?(proye-front\/)?\//, "");
+}
 
   const CLAVE_FAVORITOS = "ecoruta:favoritos";
   const CLAVE_FILTROS = "ecoruta:filtros-ruta";
@@ -211,7 +242,7 @@
     imagen.hidden = !ruta.imagen;
 
     if (ruta.imagen) {
-      imagen.src = ruta.imagen;
+      imagen.src = resolverImagen(ruta.imagen);
       imagen.alt = ruta.alt || ruta.nombre;
     }
 
@@ -280,8 +311,8 @@
     if (ruta.imagen) {
       const figure = document.createElement("figure");
       const img = document.createElement("img");
-      img.src = ruta.imagen;
-      img.alt = ruta.nombre;
+      img.src = resolverImagen(ruta.imagen);
+      img.alt = ruta.alt || ruta.nombre;
       img.loading = "lazy";
       figure.appendChild(img);
       article.appendChild(figure);
