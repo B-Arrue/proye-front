@@ -1,0 +1,477 @@
+/* Estilos simples para información */
+body {
+  font-family: Arial, sans-serif;
+  background: #f4efe6;
+  color: #292d26;
+  margin: 20px;
+}
+
+/* ==========================================
+   CABECERA Y LOGOTIPO (Alineado izquierda/derecha)
+   ================================---------- */
+header {
+    background-color: #f4efe6;
+    border-bottom: 2px solid #e0e0e0;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+header > a {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: #1E3D1B;
+}
+
+header img {
+    height: 40px;
+    width: auto;
+    margin-right: 0.5rem;
+}
+
+/* Botón de Menú a la derecha */
+.menu-btn {
+    background: transparent;
+    border: 1px solid #1E3D1B;
+    color: #1E3D1B;
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background 0.3s ease;
+}
+
+.menu-btn:hover {
+    background-color: rgba(30, 61, 27, 0.1);
+}
+
+/* ==========================================
+   PANEL LATERAL DESLIZANTE (Drawer)
+   ================================---------- */
+.side-drawer {
+    position: fixed;
+    top: 0;
+    right: -400px; /* Oculto inicialmente fuera de la pantalla */
+    width: 350px;
+    height: 100%;
+    background-color: #f4efe6;
+    box-shadow: -5px 0 20px rgba(0, 0, 0, 0.15);
+    z-index: 2000;
+    transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    padding: 2.5rem 2rem;
+}
+
+.side-drawer.open {
+    right: 0; /* Se desliza hacia la pantalla */
+}
+
+.drawer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #dcd6cb;
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.drawer-header h3 {
+    margin: 0;
+    color: #1E3D1B;
+    font-size: 1.3rem;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: #6b6254;
+    line-height: 1;
+}
+
+.close-btn:hover {
+    color: #1E3D1B;
+}
+
+.drawer-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.drawer-link {
+    text-decoration: none;
+    color: #1E3D1B;
+    font-size: 1.1rem;
+    font-weight: 600;
+    transition: transform 0.2s ease;
+    display: inline-block;
+}
+
+.drawer-link:hover {
+    transform: translateX(5px);
+    text-decoration: underline;
+}
+
+/* Fondo oscuro difuminado (Overlay) */
+.nav-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.3);
+    z-index: 1500;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.nav-overlay.open {
+    opacity: 1;
+    visibility: visible;
+}
+main {
+  max-width: 1000px;
+  margin: 30px auto;
+}
+
+h1,
+h2 {
+  color: #2b5329;
+}
+
+article {
+  display: inline-block;
+  vertical-align: top;
+  width: 90%;
+  padding: 16px;
+  margin: 8px;
+  background: white;
+  border-radius: 8px;
+}
+
+article img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+figure {
+  margin: 8px 0;
+}
+
+figcaption {
+  font-size: 14px;
+}
+
+footer {
+  padding: 16px;
+  text-align: center;
+  background: #eae4d8;
+}
+
+@media (min-width: 601px) {
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  nav ul {
+    display: flex;
+  }
+
+  article {
+    width: 28%;
+  }
+}
+
+
+/*contacto.css*/
+
+.contacto-grid {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 0 20px;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: start;
+}
+
+/* Columna izquierda */
+
+.etiqueta-contacto {
+    color: #a56c35;
+    font-size: 0.85rem;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.contacto-info h1 {
+    color: #1E3D1B;
+    font-size: 2.8rem;
+    margin: 12px 0 20px;
+}
+
+.contacto-descripcion {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.contacto-imagen {
+    margin: 0 0 25px;
+}
+
+.contacto-imagen img {
+    display: block;
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.contacto-imagen figcaption {
+    margin-top: 8px;
+    font-size: 0.8rem;
+    color: #6b6254;
+}
+
+.contacto-imagen a {
+    color: #2b5329;
+}
+
+/* Datos de contacto */
+
+.contacto-datos {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.dato {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.dato-icono {
+    background: #eae4d8;
+    color: #1E3D1B;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* Columna derecha */
+
+.contacto-formulario {
+    background: white;
+    padding: 30px;
+    border: 1px solid #dcd6cb;
+    border-radius: 16px;
+}
+
+.contacto-formulario h2 {
+    color: #1E3D1B;
+    font-size: 1.7rem;
+    margin: 0 0 30px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.campo label {
+    color: #292d26;
+    font-weight: bold;
+}
+
+.campo select,
+.campo textarea {
+    width: 100%;
+    padding: 14px;
+    background-color: #f4efe6;
+    color: #1E3D1B;
+    border: 1px solid #dcd6cb;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+.campo textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.campo select:focus,
+.campo textarea:focus {
+    outline: 2px solid #2b5329;
+    outline-offset: 2px;
+}
+
+/* Botón de envío */
+
+.btn-enviar {
+    width: 100%;
+    padding: 16px;
+    background-color: #2b5329;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn-enviar:hover {
+    background-color: #1E3D1B;
+}
+
+/* Ajustes de cabecera y menú */
+
+header {
+    box-sizing: border-box;
+}
+
+.side-drawer {
+    max-width: 100%;
+    overflow-y: auto;
+}
+
+/* Diseño adaptable */
+
+@media (max-width: 768px) {
+
+    .contacto-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        margin: 30px auto;
+        padding: 0 10px;
+    }
+
+    .contacto-info h1 {
+        font-size: 2.2rem;
+    }
+
+    .contacto-imagen img {
+        height: 200px;
+    }
+
+    .contacto-formulario {
+        padding: 20px;
+    }
+
+    header {
+        padding: 10px;
+    }
+}
+.dato-icono svg {
+    width: 20px;
+    height: 20px;
+    stroke-width: 1.8;
+}
+/* Campos e iconos del formulario */
+
+.form-contacto .campo label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #1E3D1B;
+}
+
+.form-contacto label svg {
+    width: 18px;
+    height: 18px;
+    stroke-width: 1.8;
+}
+
+.form-contacto input,
+.form-contacto select,
+.form-contacto textarea {
+    width: 100%;
+    padding: 14px;
+    background-color: #f4efe6;
+    border: 1px solid #dcd6cb;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+    color: #1E3D1B;
+    box-sizing: border-box;
+}
+
+.form-contacto input:focus,
+.form-contacto select:focus,
+.form-contacto textarea:focus {
+    outline: 2px solid #2b5329;
+    outline-offset: 2px;
+}
+
+.btn-enviar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.btn-enviar svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* Mensajes de error */
+
+#warningsContacto {
+    background: #fce8e8;
+    color: #a52d2d;
+    border-left: 4px solid #a52d2d;
+    border-radius: 8px;
+    padding: 15px;
+    line-height: 1.6;
+    white-space: pre-line;
+}
+
+/* Mensajes de confirmación */
+
+#successContacto {
+    background: #e8f2e4;
+    color: #2b5329;
+    border-left: 4px solid #2b5329;
+    border-radius: 8px;
+    padding: 15px;
+    line-height: 1.6;
+}
+
+#warningsContacto:empty,
+#successContacto:empty {
+    display: none;
+}
+.btn-enviar:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}

@@ -69,6 +69,57 @@
     if (botonLimpiar) botonLimpiar.hidden = !hayFiltrosActivos();
   }
 
+
+function mostrarDetalle(ruta) {
+  if (document.getElementById("form").dataset.enviando === "true") {
+    return;
+}
+    const ficha = document.getElementById("fichaRuta");
+    const imagen = document.getElementById("detalleImagen");
+
+    imagen.hidden = !ruta.imagen;
+
+    if (ruta.imagen) {
+        imagen.src = ruta.imagen;
+        imagen.alt = ruta.alt || ruta.nombre;
+    }
+
+    document.getElementById("detalleNombre").textContent =
+        ruta.nombre;
+
+    document.getElementById("detalleCategoria").textContent =
+        ruta.categoria;
+
+    document.getElementById("detalleZona").textContent =
+        ruta.zona;
+
+    document.getElementById("detalleDescripcion").textContent =
+        ruta.descripcion || "Descripción no disponible.";
+
+    document.getElementById("detalleDificultad").textContent =
+        "Dificultad: " + (ruta.dificultad || "No informada");
+
+    document.getElementById("detalleDuracion").textContent =
+        "Duración: " + (ruta.duracion || "No informada");
+
+    document.getElementById("detalleDistancia").textContent =
+        "Distancia: " + (ruta.distancia || "No informada");
+
+    document.getElementById("ruta").value = ruta.nombre;
+
+    document.getElementById("contenedorReserva").hidden = true;
+    document.getElementById("success").textContent = "";
+    document.getElementById("warnings").textContent = "";
+
+    ficha.hidden = false;
+
+    ficha.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+
   function crearTarjeta(ruta) {
     const article = document.createElement("article");
 
@@ -100,9 +151,27 @@
         datos.appendChild(li);
       });
 
-    article.append(categoria, zona, titulo, datos);
-    return article;
-  }
+   
+article.append(categoria, zona, titulo, datos);
+
+article.classList.add("tarjeta-ruta");
+
+article.tabIndex = 0;
+article.setAttribute("role", "button");
+
+article.addEventListener("click", () => {
+    mostrarDetalle(ruta);
+});
+
+article.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        mostrarDetalle(ruta);
+    }
+});
+
+return article;
+}
 
   function renderizarRutas() {
     if (!contenedor || !datosCargados) return;

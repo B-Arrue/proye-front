@@ -1,5 +1,46 @@
-// Reemplaza esta URL por la del recurso `destinos` creado en MockAPI.
+// ==========================================
+// DESTINOS · EcoRuta Temuco
+// Carga las zonas turísticas desde MockAPI y,
+// si la API no responde, muestra un respaldo
+// guardado en el propio sitio.
+// ==========================================
+
 const MOCKAPI_DESTINOS_URL = "https://6ae3b3b1933120ae20f918c6.mockapi.io/destinos";
+
+// Respaldo local con los mismos registros del recurso MockAPI.
+const DESTINOS_RESPALDO = [
+  {
+    nombre: "Araucanía Lacustre",
+    descripcion: "Lagos, volcanes y bosques nativos. Una zona para disfrutar de la naturaleza y actividades al aire libre.",
+    imagen: "imagenes/icalma-araucarias.jpg",
+    alt: "Laguna de Icalma rodeada de araucarias",
+    credito: "Foto: Paula Misle",
+    creditoUrl: "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    nombre: "Araucanía Andina",
+    descripcion: "Paisajes de cordillera, volcanes y lagunas de altura.",
+    imagen: "imagenes/conguillio-llaima.jpg",
+    alt: "Volcán Llaima junto al lago Conguillío",
+    credito: "Foto: Mariomxel",
+    creditoUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    nombre: "Nahuelbuta",
+    descripcion: "Una zona conocida por sus bosques de araucarias y senderos.",
+    imagen: "imagenes/nahuelbuta-araucaria.jpg",
+    alt: "Araucaria en el Parque Nacional Nahuelbuta",
+    credito: "Foto: Roberto Antonio Ancavil Ñ",
+    creditoUrl: "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+];
+
+// Medidas reales de las fotografías para evitar saltos de maquetación.
+const DIMENSIONES_DESTINO = {
+  "icalma-araucarias.jpg": [1280, 719],
+  "conguillio-llaima.jpg": [1280, 719],
+  "nahuelbuta-araucaria.jpg": [1280, 960]
+};
 
 const statusElement = document.querySelector("#estado-destinos");
 const listElement = document.querySelector("#lista-destinos");
@@ -8,7 +49,7 @@ const retryButton = document.querySelector("#reintentar-destinos");
 function renderDestinations(destinations) {
   const fragment = document.createDocumentFragment();
 
-  for (const destination of destinations) {
+  destinations.forEach((destination, index) => {
     const card = document.createElement("article");
     card.className = "tarjeta-destino";
 
@@ -17,6 +58,13 @@ function renderDestinations(destinations) {
     image.src = destination.imagen;
     image.alt = destination.alt;
     image.loading = "lazy";
+    image.decoding = "async";
+
+    const dimension = DIMENSIONES_DESTINO[String(destination.imagen).split("/").pop().toLowerCase()];
+    if (dimension) {
+      image.width = dimension[0];
+      image.height = dimension[1];
+    }
     figure.append(image);
 
     if (destination.credito) {
@@ -33,14 +81,23 @@ function renderDestinations(destinations) {
       figure.append(caption);
     }
 
-    const title = document.createElement("h2");
+    const text = document.createElement("div");
+    text.className = "zona-texto";
+
+    const number = document.createElement("span");
+    number.className = "zona-numero";
+    number.setAttribute("aria-hidden", "true");
+    number.textContent = String(index + 1).padStart(2, "0");
+
+    const title = document.createElement("h3");
     title.textContent = destination.nombre;
     const description = document.createElement("p");
     description.textContent = destination.descripcion;
 
-    card.append(figure, title, description);
+    text.append(number, title, description);
+    card.append(figure, text);
     fragment.append(card);
-  }
+  });
 
   listElement.replaceChildren(fragment);
 }
@@ -80,7 +137,9 @@ async function loadDestinations() {
     statusElement.textContent = `Se cargaron ${destinations.length} destinos.`;
     statusElement.dataset.state = "success";
   } catch (error) {
-    statusElement.textContent = `No se pudieron cargar los destinos. ${error.message}`;
+    // Plan B: si la API falla, el contenido sigue disponible.
+    renderDestinations(DESTINOS_RESPALDO);
+    statusElement.textContent = "No pudimos conectar con la API. Mostramos información guardada del sitio.";
     statusElement.dataset.state = "error";
     retryButton.hidden = false;
   } finally {
@@ -90,15 +149,3 @@ async function loadDestinations() {
 
 retryButton.addEventListener("click", loadDestinations);
 loadDestinations();
-
-// --- FUNCIONALIDAD DEL MENÚ DESPLEGABLE ---
-document.addEventListener("DOMContentLoaded", () => {
-  const menuBtn = document.getElementById("menu-btn");
-  const menuDesplegable = document.getElementById("menu-desplegable");
-
-  if (menuBtn && menuDesplegable) {
-    menuBtn.addEventListener("click", () => {
-      menuDesplegable.classList.toggle("activo");
-    });
-  }
-});

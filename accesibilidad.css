@@ -1,0 +1,697 @@
+/* ==========================================
+   ACCESIBILIDAD · EcoRuta Temuco
+   Controles, modo oscuro y modo de lectura
+   para dislexia. Se carga después del CSS de
+   cada página para poder sobrescribir colores.
+   ========================================== */
+
+/* ---------- Controles del encabezado ---------- */
+body > header {
+  width: auto;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.header-acciones {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  margin-left: 16px;
+}
+
+.acc-controles {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.acc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #1e3d1b;
+  border-radius: 4px;
+  background: transparent;
+  color: #1e3d1b;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease,
+    border-color 0.2s ease, transform 0.2s ease;
+}
+
+.acc-btn:hover {
+  background: rgba(30, 61, 27, 0.1);
+  color: #1e3d1b;
+}
+
+.acc-btn:active {
+  transform: scale(0.97);
+}
+
+.acc-btn:focus-visible {
+  outline: 3px solid rgba(46, 125, 50, 0.45);
+  outline-offset: 2px;
+}
+
+.acc-btn svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.acc-btn[aria-pressed="true"] {
+  border-color: #2b5329;
+  background: #2b5329;
+  color: #ffffff;
+}
+
+.acc-btn[aria-pressed="true"]:hover {
+  border-color: #1e3d1d;
+  background: #1e3d1d;
+  color: #ffffff;
+}
+
+.acc-btn__icono--sol {
+  display: none;
+}
+
+.acc-btn[aria-pressed="true"] .acc-btn__icono--luna {
+  display: none;
+}
+
+.acc-btn[aria-pressed="true"] .acc-btn__icono--sol {
+  display: inline-flex;
+}
+
+.acc-sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+@media (max-width: 900px) {
+  .acc-btn {
+    width: 44px;
+    padding: 0;
+  }
+
+  .acc-btn__texto {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .header-acciones {
+    gap: 6px;
+    margin-left: 8px;
+  }
+
+  .acc-controles {
+    gap: 6px;
+  }
+
+  body > header {
+    padding-left: 14px;
+    padding-right: 14px;
+    gap: 8px;
+  }
+
+  body > header > a {
+    gap: 0.3rem;
+    font-size: 1rem;
+  }
+
+  .menu-btn {
+    padding-left: 0.7rem;
+    padding-right: 0.7rem;
+  }
+}
+
+@media (max-width: 460px) {
+  body > header > a span {
+    display: none;
+  }
+}
+
+/* ==========================================
+   MODO OSCURO
+   ========================================== */
+html.modo-oscuro {
+  color-scheme: dark;
+  --acc-bg: #0d1710;
+  --acc-bg-alt: #132117;
+  --acc-surface: #192b1e;
+  --acc-surface-2: #213826;
+  --acc-input: #0f1c14;
+  --acc-primary: #3f7a2f;
+  --acc-primary-hover: #4f9f52;
+  --acc-green: #96d990;
+  --acc-green-hover: #b7e6a8;
+  --acc-text: #eaf2e8;
+  --acc-text-2: #c3d2bf;
+  --acc-muted: #9fb39a;
+  --acc-border: #34503a;
+  --acc-border-soft: #2a4230;
+  --acc-footer: #08110b;
+  --acc-footer-text: #a8b8a0;
+  --acc-danger: #ff9d96;
+  --acc-warning: #e7c56a;
+}
+
+html.modo-oscuro body {
+  background-color: var(--acc-bg);
+  color: var(--acc-text);
+}
+
+html.modo-oscuro h1,
+html.modo-oscuro h2,
+html.modo-oscuro h3,
+html.modo-oscuro h4,
+html.modo-oscuro h5,
+html.modo-oscuro h6,
+html.modo-oscuro legend,
+html.modo-oscuro dt {
+  color: var(--acc-text);
+}
+
+html.modo-oscuro p,
+html.modo-oscuro li,
+html.modo-oscuro dd,
+html.modo-oscuro figcaption {
+  color: var(--acc-text-2);
+}
+
+html.modo-oscuro a {
+  color: var(--acc-green);
+}
+
+html.modo-oscuro a:hover {
+  color: var(--acc-green-hover);
+}
+
+html.modo-oscuro header {
+  background-color: var(--acc-surface);
+  border-bottom-color: var(--acc-border);
+}
+
+html.modo-oscuro header > a {
+  color: var(--acc-text);
+}
+
+html.modo-oscuro .menu-btn {
+  border-color: var(--acc-border);
+  background: transparent;
+  color: var(--acc-text);
+}
+
+html.modo-oscuro .menu-btn:hover {
+  border-color: var(--acc-green);
+  background-color: var(--acc-surface-2);
+  color: var(--acc-green);
+}
+
+html.modo-oscuro .side-drawer {
+  background-color: var(--acc-bg-alt);
+  border-left: 1px solid var(--acc-border);
+  box-shadow: -12px 0 34px rgba(0, 0, 0, 0.55);
+}
+
+html.modo-oscuro .drawer-header {
+  border-bottom-color: var(--acc-border);
+}
+
+html.modo-oscuro .drawer-header h3 {
+  color: var(--acc-text);
+}
+
+html.modo-oscuro .close-btn {
+  color: var(--acc-text-2);
+}
+
+html.modo-oscuro .close-btn:hover {
+  color: var(--acc-green);
+}
+
+html.modo-oscuro .drawer-link {
+  color: var(--acc-text);
+}
+
+html.modo-oscuro .drawer-link:hover {
+  color: var(--acc-green);
+}
+
+html.modo-oscuro section {
+  background-color: var(--acc-surface);
+  border-color: var(--acc-border-soft);
+}
+
+html.modo-oscuro article {
+  background-color: var(--acc-surface);
+  color: var(--acc-text);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+html.modo-oscuro footer {
+  background-color: var(--acc-footer);
+  color: var(--acc-footer-text);
+  border-top: 1px solid var(--acc-border-soft);
+}
+
+html.modo-oscuro footer p,
+html.modo-oscuro footer li {
+  color: var(--acc-footer-text);
+}
+
+html.modo-oscuro footer a {
+  color: var(--acc-green);
+}
+
+html.modo-oscuro footer a:hover {
+  color: var(--acc-green-hover);
+}
+
+html.modo-oscuro footer section {
+  background-color: transparent;
+  border: 0;
+}
+
+html.modo-oscuro .acc-btn {
+  border-color: var(--acc-border);
+  background-color: var(--acc-surface);
+  color: var(--acc-text-2);
+}
+
+html.modo-oscuro .acc-btn:hover {
+  border-color: var(--acc-green);
+  background-color: var(--acc-surface-2);
+  color: var(--acc-green);
+}
+
+html.modo-oscuro .acc-btn[aria-pressed="true"] {
+  border-color: var(--acc-primary);
+  background-color: var(--acc-primary);
+  color: #ffffff;
+}
+
+html.modo-oscuro .acc-btn[aria-pressed="true"]:hover {
+  border-color: var(--acc-primary-hover);
+  background-color: var(--acc-primary-hover);
+  color: #ffffff;
+}
+
+html.modo-oscuro .acc-btn:focus-visible {
+  outline-color: rgba(150, 217, 144, 0.65);
+}
+
+html.modo-oscuro input,
+html.modo-oscuro select,
+html.modo-oscuro textarea {
+  border: 1px solid var(--acc-border);
+  background-color: var(--acc-input);
+  color: var(--acc-text);
+}
+
+html.modo-oscuro input::placeholder,
+html.modo-oscuro textarea::placeholder {
+  color: var(--acc-muted);
+}
+
+html.modo-oscuro input:focus-visible,
+html.modo-oscuro select:focus-visible,
+html.modo-oscuro textarea:focus-visible {
+  outline: 3px solid rgba(150, 217, 144, 0.45);
+  outline-offset: 2px;
+}
+
+html.modo-oscuro fieldset {
+  border-color: var(--acc-border);
+}
+
+html.modo-oscuro option {
+  background-color: var(--acc-input);
+  color: var(--acc-text);
+}
+
+/* ---------- Inicio ---------- */
+html.modo-oscuro main > section:first-child {
+  background-color: #13281a;
+  border-color: var(--acc-border-soft);
+}
+
+html.modo-oscuro main > section:first-child p:first-child {
+  color: var(--acc-green);
+}
+
+html.modo-oscuro #zonas-turisticas article {
+  border-color: var(--acc-border-soft);
+  background-color: var(--acc-surface-2);
+}
+
+html.modo-oscuro #zonas-turisticas article a {
+  background-color: var(--acc-primary);
+  color: #ffffff;
+}
+
+html.modo-oscuro #zonas-turisticas article a:hover {
+  background-color: var(--acc-primary-hover);
+  color: #ffffff;
+}
+
+html.modo-oscuro .btn-left,
+html.modo-oscuro .btn-right {
+  color: var(--acc-text-2);
+}
+
+html.modo-oscuro .btn-left:hover,
+html.modo-oscuro .btn-right:hover {
+  background-color: var(--acc-surface-2);
+  color: var(--acc-green);
+}
+
+html.modo-oscuro .tarjeta-item {
+  background-color: var(--acc-surface);
+}
+
+/* ---------- Destinos ---------- */
+html.modo-oscuro .lista-destinos .tarjeta-destino {
+  background-color: var(--acc-surface);
+}
+
+html.modo-oscuro .boton-reintentar {
+  background-color: var(--acc-primary);
+  color: #ffffff;
+}
+
+html.modo-oscuro .boton-reintentar:hover {
+  background-color: var(--acc-primary-hover);
+}
+
+html.modo-oscuro .estado[data-state="error"],
+html.modo-oscuro .warnings,
+html.modo-oscuro .form-message[data-state="error"] {
+  color: var(--acc-danger);
+}
+
+html.modo-oscuro .estado[data-state="success"],
+html.modo-oscuro .success,
+html.modo-oscuro .form-message[data-state="success"] {
+  color: var(--acc-green);
+}
+
+html.modo-oscuro .estado[data-state="empty"] {
+  color: var(--acc-warning);
+}
+
+/* ---------- Rutas ---------- */
+html.modo-oscuro form {
+  background-color: var(--acc-surface-2);
+}
+
+html.modo-oscuro form label,
+html.modo-oscuro .buscador-rutas label {
+  color: var(--acc-text);
+}
+
+html.modo-oscuro form button {
+  background-color: var(--acc-primary);
+  color: #ffffff;
+}
+
+html.modo-oscuro form button:hover {
+  background-color: var(--acc-primary-hover);
+}
+
+html.modo-oscuro .buscador-rutas {
+  border-color: var(--acc-border);
+  background-color: var(--acc-surface);
+}
+
+html.modo-oscuro .buscador-rutas button {
+  border-color: var(--acc-primary);
+  background-color: var(--acc-primary);
+  color: #ffffff;
+}
+
+html.modo-oscuro .buscador-rutas button:hover {
+  border-color: var(--acc-primary-hover);
+  background-color: var(--acc-primary-hover);
+}
+
+html.modo-oscuro .buscador-rutas .boton-limpiar {
+  border-color: var(--acc-green);
+  background-color: transparent;
+  color: var(--acc-green);
+}
+
+html.modo-oscuro .buscador-rutas .boton-limpiar:hover {
+  background-color: var(--acc-surface-2);
+}
+
+html.modo-oscuro .filtros-categoria button {
+  border-color: var(--acc-green);
+  background-color: transparent;
+  color: var(--acc-green);
+}
+
+html.modo-oscuro .filtros-categoria button:hover {
+  background-color: var(--acc-surface-2);
+}
+
+html.modo-oscuro .filtros-categoria button.activo,
+html.modo-oscuro .filtros-categoria button[aria-pressed="true"] {
+  border-color: var(--acc-primary);
+  background-color: var(--acc-primary);
+  color: #ffffff;
+}
+
+html.modo-oscuro .grid-rutas li,
+html.modo-oscuro .grid-rutas figure + span,
+html.modo-oscuro .grid-rutas article > p,
+html.modo-oscuro .detalle-ruta span,
+html.modo-oscuro .detalle-ruta h3 + p,
+html.modo-oscuro .detalle-ruta dt,
+html.modo-oscuro .detalle-ruta dd {
+  color: var(--acc-text-2);
+}
+
+html.modo-oscuro .detalle-ruta h3 {
+  color: var(--acc-text);
+}
+
+html.modo-oscuro .detalle-rutas {
+  background-color: var(--acc-surface-2);
+}
+
+html.modo-oscuro .sin-resultados {
+  border-color: var(--acc-border);
+  background-color: var(--acc-surface);
+  color: var(--acc-text-2);
+}
+
+/* ---------- Mapa ---------- */
+html.modo-oscuro .mapa {
+  border-color: var(--acc-green);
+}
+
+html.modo-oscuro .mapa-controles button {
+  border-color: var(--acc-green);
+  background-color: var(--acc-surface);
+  color: var(--acc-green);
+}
+
+html.modo-oscuro .mapa-controles button:hover {
+  background-color: var(--acc-surface-2);
+}
+
+html.modo-oscuro .mapa-controles button[aria-pressed="true"] {
+  border-color: var(--acc-primary);
+  background-color: var(--acc-primary);
+  color: #ffffff;
+}
+
+html.modo-oscuro .lista-mapa {
+  border-color: var(--acc-border);
+  background-color: var(--acc-surface);
+}
+
+html.modo-oscuro .lista-mapa button {
+  border-bottom-color: var(--acc-border-soft);
+  background-color: var(--acc-surface);
+  color: var(--acc-text);
+}
+
+html.modo-oscuro .lista-mapa button:hover {
+  background-color: var(--acc-surface-2);
+}
+
+html.modo-oscuro .lista-mapa small {
+  color: var(--acc-muted);
+}
+
+html.modo-oscuro .leaflet-container {
+  background: #0b130d;
+}
+
+html.modo-oscuro .leaflet-tile-pane {
+  filter: brightness(0.8) invert(1) hue-rotate(180deg) contrast(0.9)
+    saturate(0.8);
+}
+
+html.modo-oscuro .leaflet-control-attribution {
+  background: rgba(13, 23, 16, 0.88) !important;
+  color: var(--acc-text-2) !important;
+}
+
+html.modo-oscuro .leaflet-control-attribution a {
+  color: var(--acc-green) !important;
+}
+
+html.modo-oscuro .leaflet-bar a,
+html.modo-oscuro .leaflet-bar a:hover {
+  border-color: var(--acc-border) !important;
+  background: var(--acc-surface) !important;
+  color: var(--acc-text) !important;
+}
+
+html.modo-oscuro .leaflet-bar {
+  border-color: var(--acc-border) !important;
+}
+
+html.modo-oscuro .leaflet-popup-content-wrapper,
+html.modo-oscuro .leaflet-popup-tip {
+  background: var(--acc-surface) !important;
+  color: var(--acc-text) !important;
+}
+
+html.modo-oscuro .leaflet-popup-content p {
+  color: var(--acc-text-2) !important;
+}
+
+html.modo-oscuro ::selection {
+  background: var(--acc-green);
+  color: #071009;
+}
+
+/* ==========================================
+   MODO DE LECTURA PARA DISLEXIA
+   ========================================== */
+html.modo-dislexia body,
+html.modo-dislexia body *:not(svg):not(svg *) {
+  font-family: "OpenDyslexic", "Atkinson Hyperlegible", "Comic Sans MS",
+    "Trebuchet MS", Verdana, sans-serif !important;
+}
+
+html.modo-dislexia body {
+  font-size: 112.5% !important;
+  line-height: 1.9 !important;
+  letter-spacing: 0.025em !important;
+  word-spacing: 0.1em !important;
+}
+
+html.modo-dislexia p,
+html.modo-dislexia li,
+html.modo-dislexia dd,
+html.modo-dislexia dt,
+html.modo-dislexia figcaption,
+html.modo-dislexia label,
+html.modo-dislexia a,
+html.modo-dislexia button,
+html.modo-dislexia input,
+html.modo-dislexia select,
+html.modo-dislexia textarea,
+html.modo-dislexia legend {
+  line-height: 1.9 !important;
+  letter-spacing: 0.03em !important;
+  word-spacing: 0.12em !important;
+}
+
+html.modo-dislexia h1,
+html.modo-dislexia h2,
+html.modo-dislexia h3,
+html.modo-dislexia h4,
+html.modo-dislexia h5,
+html.modo-dislexia h6 {
+  line-height: 1.35 !important;
+  letter-spacing: 0.01em !important;
+}
+
+html.modo-dislexia main p,
+html.modo-dislexia main li,
+html.modo-dislexia main dd,
+html.modo-dislexia main dt,
+html.modo-dislexia main figcaption,
+html.modo-dislexia main label,
+html.modo-dislexia main input,
+html.modo-dislexia main select,
+html.modo-dislexia main textarea,
+html.modo-dislexia main button,
+html.modo-dislexia footer p,
+html.modo-dislexia footer li {
+  font-size: 1.05em !important;
+}
+
+html.modo-dislexia p,
+html.modo-dislexia li {
+  max-width: 72ch;
+}
+
+html.modo-dislexia main p,
+html.modo-dislexia main li,
+html.modo-dislexia main dd,
+html.modo-dislexia main dt,
+html.modo-dislexia main figcaption {
+  text-align: left !important;
+}
+
+html.modo-dislexia a {
+  text-decoration: underline !important;
+  text-underline-offset: 0.18em;
+}
+
+html.modo-dislexia em,
+html.modo-dislexia i {
+  font-style: normal !important;
+  font-weight: 600;
+}
+
+html.modo-dislexia .btn,
+html.modo-dislexia .menu-btn,
+html.modo-dislexia .acc-btn {
+  letter-spacing: 0.02em !important;
+}
+
+html.modo-dislexia .acc-btn__texto {
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  html.modo-dislexia .acc-btn__texto {
+    display: none;
+  }
+}
+
+/* ---------- Movimiento reducido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .acc-btn,
+  .acc-btn:active,
+  .menu-btn,
+  .side-drawer,
+  .nav-overlay,
+  .drawer-link {
+    transition: none !important;
+    transform: none !important;
+  }
+}
