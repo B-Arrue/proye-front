@@ -69,6 +69,7 @@
         <div class="buscador-rutas__acciones">
           <button type="submit" id="boton-buscar">Buscar</button>
           <button type="button" class="boton-limpiar" id="limpiar-busqueda" hidden>Limpiar filtros</button>
+          <button type="button" class="boton-solo-favoritas" id="filtro-favoritas" aria-pressed="false">♥ Solo favoritas</button>
         </div>
 
         <div class="buscador-rutas__dificultad">
@@ -98,18 +99,18 @@
 
     <!-- CONTENEDOR PARA MOCKAPI -->
     <section>
-  <h2>Rutas desde MockAPI</h2>
-  <p id="estado" class="estado" role="status" aria-live="polite"></p>
-  <button id="reintentar" class="boton-reintentar" type="button" hidden>Reintentar</button>
-  <div id="resultado-api" class="grid-rutas"></div>
-</section>
+      <h2>Rutas desde MockAPI</h2>
+      <p id="estado" class="estado" role="status" aria-live="polite"></p>
+      <button id="reintentar" class="boton-reintentar" type="button" hidden>Reintentar</button>
+      <div id="resultado-api" class="grid-rutas"></div>
+    </section>
 
     <!-- DETALLE / FICHA DE RUTA -->
-<section id="fichaRuta" hidden>
+    <section id="fichaRuta" hidden>
 
-    <h2>Ficha de Ruta</h2>
+      <h2>Ficha de Ruta</h2>
 
-    <article class="detalle-ruta">
+      <article class="detalle-ruta">
 
         <figure>
 <img id="detalleImagen"
@@ -119,97 +120,102 @@
 
         <div class="detalle-contenido">
 
-            <span id="detalleCategoria"></span>
+          <span id="detalleCategoria"></span>
 
           <h3 id="detalleNombre">Nombre de la ruta</h3>
 
-            <p id="detalleZona"></p>
+          <p id="detalleZona"></p>
 
-            <p id="detalleDescripcion"></p>
+          <p id="detalleDescripcion"></p>
 
-            <ul>
-                <li id="detalleDificultad"></li>
-                <li id="detalleDuracion"></li>
-                <li id="detalleDistancia"></li>
-            </ul>
+          <ul>
+            <li id="detalleDificultad"></li>
+            <li id="detalleDuracion"></li>
+            <li id="detalleDistancia"></li>
+          </ul>
 
-            <button type="button" id="abrirReserva">
-                Reservar experiencia
-            </button>
+          <button type="button" id="detalleFavorito" class="boton-favorito-ficha" aria-pressed="false">
+            ♡ Guardar en favoritas
+          </button>
+
+          <button type="button" id="abrirReserva">
+            Reservar experiencia
+          </button>
 
         </div>
 
-    </article>
+      </article>
 
-    <p id="success" class="success" role="status"></p>
+      <p id="success" class="success" role="status"></p>
 
-    <section id="contenedorReserva" hidden>
+      <section id="contenedorReserva" hidden>
 
-<div class="reserva-encabezado">
-    <span class="reserva-icono" aria-hidden="true">
-        <i data-lucide="calendar-check"></i>
-    </span>
+        <div class="reserva-encabezado">
+          <span class="reserva-icono" aria-hidden="true">
+            <i data-lucide="calendar-check"></i>
+          </span>
 
-    <div>
-        <h2>Reserva tu experiencia</h2>
-        <p>Completa tus datos para comenzar tu aventura.</p>
-    </div>
-</div>
-          <form id="form" class="form-reserva" novalidate>
+          <div>
+            <h2>Reserva tu experiencia</h2>
+            <p>Completa tus datos para comenzar tu aventura.</p>
+          </div>
+        </div>
 
-            <div class="campo">
-              <label for="nombre">
-                  <i data-lucide="user" aria-hidden="true"></i>
-                  Nombre completo
-              </label>
-                <input type="text" id="nombre" name="nombre" required>
-            </div>
+        <form id="form" class="form-reserva" novalidate>
 
-            <div class="campo">
-                                <label for="email">
-                    <i data-lucide="mail" aria-hidden="true"></i>
-                    Correo electrónico
-                </label>
-                <input type="email" id="email" name="email" required>
-            </div>
+          <div class="campo">
+            <label for="nombre">
+              <i data-lucide="user" aria-hidden="true"></i>
+              Nombre completo
+            </label>
+            <input type="text" id="nombre" name="nombre" required>
+          </div>
 
-            <div class="campo">
-                    <label for="telefono">
-                        <i data-lucide="phone" aria-hidden="true"></i>
-                        Teléfono
-                    </label>
-                <input type="tel" id="telefono" name="telefono" required>
-            </div>
+          <div class="campo">
+            <label for="email">
+              <i data-lucide="mail" aria-hidden="true"></i>
+              Correo electrónico
+            </label>
+            <input type="email" id="email" name="email" required>
+          </div>
 
-            <div class="campo">
-               <label for="ruta">
-    <i data-lucide="map-pin" aria-hidden="true"></i>
-    Ruta seleccionada
-</label>
-                <input type="text" id="ruta" name="ruta" readonly>
-            </div>
+          <div class="campo">
+            <label for="telefono">
+              <i data-lucide="phone" aria-hidden="true"></i>
+              Teléfono
+            </label>
+            <input type="tel" id="telefono" name="telefono" required>
+          </div>
 
-            <div class="campo">
-           <label for="fecha">
-    <i data-lucide="calendar" aria-hidden="true"></i>
-    Fecha de reserva
-</label>
-                <input type="date" id="fecha" name="fecha" required>
-            </div>
+          <div class="campo">
+            <label for="ruta">
+              <i data-lucide="map-pin" aria-hidden="true"></i>
+              Ruta seleccionada
+            </label>
+            <input type="text" id="ruta" name="ruta" readonly>
+          </div>
 
-            <p id="warnings" class="warnings" role="alert"></p>
+          <div class="campo">
+            <label for="fecha">
+              <i data-lucide="calendar" aria-hidden="true"></i>
+              Fecha de reserva
+            </label>
+            <input type="date" id="fecha" name="fecha" required>
+          </div>
 
-            <div class="reserva-botones">
+          <p id="warnings" class="warnings" role="alert"></p>
 
-                <button type="button" id="cancelarReserva">
-                    Cancelar
-                </button>
+          <div class="reserva-botones">
 
-                <button type="submit">
-                    Reservar
-                </button>
+            <button type="button" id="cancelarReserva">
+              Cancelar
+            </button>
 
-</div>
+            <button type="submit">
+              Reservar
+            </button>
+
+          </div>
 
                 </form>
 
@@ -233,10 +239,11 @@
       <p>Desarrollado con fines académicos · Universidad · ICINF1107</p>
       <ul>
         <li><a href="#">Política de privacidad</a></li>
-                <li><a href="#">Términos de uso</a></li>
+        <li><a href="#">Términos de uso</a></li>
       </ul>
     </div>
   </footer>
+
 <!-- Script de interactividad para abrir y cerrar el menú lateral -->
     <script>
         document.addEventListener("DOMContentLoaded", () => {
@@ -260,13 +267,16 @@
             if (navOverlay) navOverlay.addEventListener("click", closeMenu);
         });
     </script>
+
+    <!-- Scripts de la página (cada uno una sola vez) -->
+    <script src="ruta-mockapi.js" defer></script>
+    <script src="ruta-form.js" defer></script>
   <script src="ruta-form.js"></script>
   <script src="ruta-mockapi.js" defer></script>
 <!-- ... resto de scripts de la página ... -->
     <script src="https://unpkg.com/lucide@latest"></script>
-
-<script>
-    lucide.createIcons();
-</script>
+    <script>
+        lucide.createIcons();
+    </script>
 </body>
 </html>

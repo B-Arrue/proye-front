@@ -1,6 +1,9 @@
 (function () {
   const API_URL = "https://6aeb77f6ee39618d7bf85ccd.mockapi.io/ruta";
 
+  const CLAVE_FAVORITOS = "ecoruta:favoritos";
+  const CLAVE_FILTROS = "ecoruta:filtros-ruta";
+
   const contenedor = document.getElementById("resultado-api");
   const estado = document.getElementById("estado");
   const reintentar = document.getElementById("reintentar");
@@ -9,6 +12,8 @@
   const entradaBusqueda = document.getElementById("busqueda-rutas");
   const botonLimpiar = document.getElementById("limpiar-busqueda");
   const filtroDificultad = document.getElementById("filtro-dificultad");
+  const botonSoloFavoritas = document.getElementById("filtro-favoritas");
+  const botonFavoritoFicha = document.getElementById("detalleFavorito");
   const botonesCategoria = Array.from(document.querySelectorAll(".filtro-categoria"));
 
   let rutas = [];
@@ -16,6 +21,127 @@
   let terminoBusqueda = "";
   let categoriaActiva = "";
   let dificultadActiva = "";
+  let soloFavoritas = false;
+  let rutaActual = null;
+
+  /* ---------- localStorage seguro (no se cae si el navegador lo bloquea) ---------- */
+
+  function leer(clave, porDefecto) {
+    try {
+      const texto = localStorage.getItem(clave);
+      return texto === null ? porDefecto : JSON.parse(texto);
+    } catch (error) {
+      return porDefecto;
+    }
+  }
+
+  function guardar(clave, valor) {
+    try {
+      localStorage.setItem(clave, JSON.stringify(valor));
+    } catch (error) {
+      /* sin almacenamiento: la página sigue funcionando igual */
+    }
+  }
+
+  function borrar(clave) {
+    try {
+      localStorage.removeItem(clave);
+    } catch (error) {
+      /* nada */
+    }
+  }
+
+  /* ---------- Favoritos ---------- */
+
+  const guardados = leer(CLAVE_FAVORITOS, []);
+  const favoritos = new Set(Array.isArray(guardados) ? guardados.map(String) : []);
+
+  function esFavorita(ruta) {
+    return favoritos.has(String(ruta.id));
+  }
+
+  function pintarBotonFavorito(boton, ruta, conTexto) {
+    const activa = esFavorita(ruta);
+    const simbolo = activa ? "♥" : "♡";
+    boton.textContent = conTexto
+      ? simbolo + (activa ? " Guardada en favoritas" : " Guardar en favoritas")
+      : simbolo;
+    boton.setAttribute("aria-pressed", String(activa));
+    boton.setAttribute(
+      "aria-label",
+      (activa ? "Quitar de favoritas: " : "Guardar en favoritas: ") + ruta.nombre
+    );
+  }
+
+  function actualizarFavoritos() {
+    contenedor.querySelectorAll(".boton-favorito").forEach((boton) => {
+      const ruta = rutas.find((r) => String(r.id) === boton.dataset.id);
+      if (ruta) pintarBotonFavorito(boton, ruta, false);
+    });
+
+    if (rutaActual && botonFavoritoFicha) {
+      pintarBotonFavorito(botonFavoritoFicha, rutaActual, true);
+    }
+
+    if (soloFavoritas) renderizarRutas();
+  }
+
+  function alternarFavorita(ruta) {
+    const id = String(ruta.id);
+    if (favoritos.has(id)) {
+      favoritos.delete(id);
+    } else {
+      favoritos.add(id);
+    }
+    guardar(CLAVE_FAVORITOS, Array.from(favoritos));
+    actualizarFavoritos();
+  }
+
+  /* ---------- Filtros guardados ---------- */
+
+  function guardarFiltros() {
+    guardar(CLAVE_FILTROS, {
+      busqueda: entradaBusqueda ? entradaBusqueda.value : "",
+      categoria: categoriaActiva,
+      dificultad: dificultadActiva,
+      soloFavoritas: soloFavoritas
+    });
+  }
+
+  function restaurarFiltros() {
+    const f = leer(CLAVE_FILTROS, null);
+    if (!f || typeof f !== "object") return;
+
+    if (typeof f.busqueda === "string" && entradaBusqueda) {
+      entradaBusqueda.value = f.busqueda;
+      terminoBusqueda = normalizar(f.busqueda);
+    }
+
+    const categoriasValidas = botonesCategoria.map((b) => b.dataset.categoria || "");
+    if (typeof f.categoria === "string" && categoriasValidas.includes(f.categoria)) {
+      categoriaActiva = f.categoria;
+    }
+
+    if (filtroDificultad && typeof f.dificultad === "string") {
+      const opciones = Array.from(filtroDificultad.options).map((o) => o.value);
+      if (opciones.includes(f.dificultad)) {
+        dificultadActiva = f.dificultad;
+        filtroDificultad.value = f.dificultad;
+      }
+    }
+
+    soloFavoritas = f.soloFavoritas === true;
+    actualizarCategorias();
+    actualizarBotonSoloFavoritas();
+  }
+
+  function actualizarBotonSoloFavoritas() {
+    if (botonSoloFavoritas) {
+      botonSoloFavoritas.setAttribute("aria-pressed", String(soloFavoritas));
+    }
+  }
+
+  /* ---------- Búsqueda y filtros ---------- */
 
   // Quita tildes y mayúsculas para que "araucania" encuentre "Araucanía".
   function normalizar(texto) {
@@ -35,7 +161,7 @@
   }
 
   function hayFiltrosActivos() {
-    return Boolean(terminoBusqueda || categoriaActiva || dificultadActiva);
+    return Boolean(terminoBusqueda || categoriaActiva || dificultadActiva || soloFavoritas);
   }
 
   function obtenerRutasFiltradas() {
@@ -45,8 +171,9 @@
         !categoriaActiva || normalizar(ruta.categoria) === normalizar(categoriaActiva);
       const coincideDificultad =
         !dificultadActiva || normalizar(ruta.dificultad) === normalizar(dificultadActiva);
+      const coincideFavorita = !soloFavoritas || esFavorita(ruta);
 
-      return coincideTexto && coincideCategoria && coincideDificultad;
+      return coincideTexto && coincideCategoria && coincideDificultad && coincideFavorita;
     });
   }
 
@@ -69,41 +196,36 @@
     if (botonLimpiar) botonLimpiar.hidden = !hayFiltrosActivos();
   }
 
+  /* ---------- Ficha de ruta ---------- */
 
-function mostrarDetalle(ruta) {
-  if (document.getElementById("form").dataset.enviando === "true") {
-    return;
-}
+  function mostrarDetalle(ruta, desdeUrl) {
+    if (document.getElementById("form").dataset.enviando === "true") {
+      return;
+    }
+
+    rutaActual = ruta;
+
     const ficha = document.getElementById("fichaRuta");
     const imagen = document.getElementById("detalleImagen");
 
     imagen.hidden = !ruta.imagen;
 
     if (ruta.imagen) {
-        imagen.src = ruta.imagen;
-        imagen.alt = ruta.alt || ruta.nombre;
+      imagen.src = ruta.imagen;
+      imagen.alt = ruta.alt || ruta.nombre;
     }
 
-    document.getElementById("detalleNombre").textContent =
-        ruta.nombre;
-
-    document.getElementById("detalleCategoria").textContent =
-        ruta.categoria;
-
-    document.getElementById("detalleZona").textContent =
-        ruta.zona;
-
+    document.getElementById("detalleNombre").textContent = ruta.nombre;
+    document.getElementById("detalleCategoria").textContent = ruta.categoria;
+    document.getElementById("detalleZona").textContent = ruta.zona;
     document.getElementById("detalleDescripcion").textContent =
-        ruta.descripcion || "Descripción no disponible.";
-
+      ruta.descripcion || "Descripción no disponible.";
     document.getElementById("detalleDificultad").textContent =
-        "Dificultad: " + (ruta.dificultad || "No informada");
-
+      "Dificultad: " + (ruta.dificultad || "No informada");
     document.getElementById("detalleDuracion").textContent =
-        "Duración: " + (ruta.duracion || "No informada");
-
+      "Duración: " + (ruta.duracion || "No informada");
     document.getElementById("detalleDistancia").textContent =
-        "Distancia: " + (ruta.distancia || "No informada");
+      "Distancia: " + (ruta.distancia || "No informada");
 
     document.getElementById("ruta").value = ruta.nombre;
 
@@ -111,17 +233,49 @@ function mostrarDetalle(ruta) {
     document.getElementById("success").textContent = "";
     document.getElementById("warnings").textContent = "";
 
+    if (botonFavoritoFicha) pintarBotonFavorito(botonFavoritoFicha, ruta, true);
+
     ficha.hidden = false;
 
-    ficha.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-    });
-}
+    // Deja en la barra de direcciones un enlace que se puede compartir
+    if (!desdeUrl) {
+      try {
+        history.replaceState(null, "", "#ruta-" + encodeURIComponent(String(ruta.id)));
+      } catch (error) {
+        /* nada */
+      }
+    }
 
+    ficha.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  }
+
+  // Abre la ficha si la dirección trae algo como ruta.html#ruta-12
+  function abrirDesdeUrl() {
+    if (!datosCargados) return;
+
+    const coincidencia = location.hash.match(/^#ruta-(.+)$/);
+    if (!coincidencia) return;
+
+    let id;
+    try {
+      id = decodeURIComponent(coincidencia[1]);
+    } catch (error) {
+      return;
+    }
+
+    const ruta = rutas.find((r) => String(r.id) === id);
+    if (ruta) mostrarDetalle(ruta, true);
+  }
+
+  /* ---------- Tarjetas ---------- */
 
   function crearTarjeta(ruta) {
     const article = document.createElement("article");
+    article.classList.add("tarjeta-ruta");
+    article.dataset.id = String(ruta.id);
 
     if (ruta.imagen) {
       const figure = document.createElement("figure");
@@ -151,27 +305,36 @@ function mostrarDetalle(ruta) {
         datos.appendChild(li);
       });
 
-   
-article.append(categoria, zona, titulo, datos);
+    const botonVer = document.createElement("button");
+    botonVer.type = "button";
+    botonVer.className = "boton-ver-ficha";
+    botonVer.textContent = "Ver ficha";
+    botonVer.setAttribute("aria-label", "Ver ficha de " + ruta.nombre);
+    botonVer.addEventListener("click", (event) => {
+      event.stopPropagation();
+      mostrarDetalle(ruta);
+    });
 
-article.classList.add("tarjeta-ruta");
+    const botonFavorito = document.createElement("button");
+    botonFavorito.type = "button";
+    botonFavorito.className = "boton-favorito";
+    botonFavorito.dataset.id = String(ruta.id);
+    pintarBotonFavorito(botonFavorito, ruta, false);
+    botonFavorito.addEventListener("click", (event) => {
+      event.stopPropagation();
+      alternarFavorita(ruta);
+    });
 
-article.tabIndex = 0;
-article.setAttribute("role", "button");
+    article.append(categoria, zona, titulo, datos, botonVer, botonFavorito);
 
-article.addEventListener("click", () => {
-    mostrarDetalle(ruta);
-});
+    // Con el mouse, toda la tarjeta abre la ficha. Con teclado, se usa el botón "Ver ficha".
+    article.addEventListener("click", (event) => {
+      if (event.target.closest("button")) return;
+      mostrarDetalle(ruta);
+    });
 
-article.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        mostrarDetalle(ruta);
-    }
-});
-
-return article;
-}
+    return article;
+  }
 
   function renderizarRutas() {
     if (!contenedor || !datosCargados) return;
@@ -188,8 +351,9 @@ return article;
     if (filtradas.length === 0) {
       const mensajeVacio = document.createElement("p");
       mensajeVacio.className = "sin-resultados";
-      mensajeVacio.textContent =
-        "No se encontraron rutas con esos filtros. Prueba con otro término o categoría.";
+      mensajeVacio.textContent = soloFavoritas
+        ? "Todavía no tienes rutas favoritas con estos filtros. Toca el ♡ de una ruta para guardarla."
+        : "No se encontraron rutas con esos filtros. Prueba con otro término o categoría.";
       contenedor.appendChild(mensajeVacio);
       mostrarEstado("empty", "0 rutas encontradas.");
       actualizarBotonLimpiar();
@@ -229,6 +393,7 @@ return article;
       rutas = datos;
       datosCargados = true;
       renderizarRutas();
+      abrirDesdeUrl();
     } catch (error) {
       rutas = [];
       contenedor.innerHTML = "";
@@ -238,10 +403,13 @@ return article;
     }
   }
 
+  /* ---------- Eventos ---------- */
+
   if (formulario) {
     formulario.addEventListener("submit", (event) => {
       event.preventDefault();
       terminoBusqueda = normalizar(entradaBusqueda.value);
+      guardarFiltros();
       renderizarRutas();
     });
   }
@@ -249,6 +417,7 @@ return article;
   if (entradaBusqueda) {
     entradaBusqueda.addEventListener("input", () => {
       terminoBusqueda = normalizar(entradaBusqueda.value);
+      guardarFiltros();
       renderizarRutas();
     });
   }
@@ -257,6 +426,7 @@ return article;
     boton.addEventListener("click", () => {
       categoriaActiva = boton.dataset.categoria || "";
       actualizarCategorias();
+      guardarFiltros();
       renderizarRutas();
     });
   });
@@ -264,7 +434,23 @@ return article;
   if (filtroDificultad) {
     filtroDificultad.addEventListener("change", () => {
       dificultadActiva = filtroDificultad.value;
+      guardarFiltros();
       renderizarRutas();
+    });
+  }
+
+  if (botonSoloFavoritas) {
+    botonSoloFavoritas.addEventListener("click", () => {
+      soloFavoritas = !soloFavoritas;
+      actualizarBotonSoloFavoritas();
+      guardarFiltros();
+      renderizarRutas();
+    });
+  }
+
+  if (botonFavoritoFicha) {
+    botonFavoritoFicha.addEventListener("click", () => {
+      if (rutaActual) alternarFavorita(rutaActual);
     });
   }
 
@@ -274,13 +460,21 @@ return article;
       terminoBusqueda = "";
       categoriaActiva = "";
       dificultadActiva = "";
+      soloFavoritas = false;
       filtroDificultad.value = "";
       actualizarCategorias();
+      actualizarBotonSoloFavoritas();
+      borrar(CLAVE_FILTROS);
       renderizarRutas();
       entradaBusqueda.focus();
     });
   }
 
+  // Si cambian el enlace a mano o usan atrás/adelante, se abre la ficha correspondiente
+  window.addEventListener("hashchange", abrirDesdeUrl);
+
   reintentar.addEventListener("click", cargarRutas);
+
+  restaurarFiltros();
   cargarRutas();
 })();
