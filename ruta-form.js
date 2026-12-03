@@ -1,119 +1,153 @@
-import type { ReservaRuta } from "./ruta.js";
 
-interface CamposReserva {
-    nombre: HTMLInputElement | null;
-    email: HTMLInputElement | null;
-    telefono: HTMLInputElement | null;
-    fecha: HTMLInputElement | null;
-    ruta: HTMLSelectElement | HTMLInputElement | null;
-}
+const form = document.getElementById("form");
+const contenedorReserva = document.getElementById("contenedorReserva");
 
-const DATOS: CamposReserva = {
-    nombre: document.getElementById("nombre") as HTMLInputElement | null,
-    email: document.getElementById("email") as HTMLInputElement | null,
-    telefono: document.getElementById("telefono") as HTMLInputElement | null,
-    fecha: document.getElementById("fecha") as HTMLInputElement | null,
-    ruta: document.getElementById("ruta") as (HTMLSelectElement | HTMLInputElement) | null,
-};
+const abrirReserva = document.getElementById("abrirReserva");
+const cancelarReserva = document.getElementById("cancelarReserva");
 
-const form = document.getElementById("form") as HTMLFormElement | null;
-const parrafo = document.getElementById("warnings") as HTMLElement | null;
-const successMessage = document.getElementById("success") as HTMLElement | null;
+const warnings = document.getElementById("warnings");
+const success = document.getElementById("success");
 
-const hoy = new Date();
-const manana = new Date(hoy);
-manana.setDate(hoy.getDate() + 1);
+const campoFecha = document.getElementById("fecha");
+const campoRuta = document.getElementById("ruta");
+
+const botonEnviar = form.querySelector('button[type="submit"]');
+
+// API de reservas existente
+const API_RESERVAS =
+    "https://6ae112d6be3bc8fead983c8d.mockapi.io/ruta";
+
+// Fecha mínima: mañana
+const manana = new Date();
+manana.setDate(manana.getDate() + 1);
 
 const yyyy = manana.getFullYear();
 const mm = String(manana.getMonth() + 1).padStart(2, "0");
 const dd = String(manana.getDate()).padStart(2, "0");
+
 const fechaMinima = `${yyyy}-${mm}-${dd}`;
 
-if (DATOS.fecha) {
-    DATOS.fecha.min = fechaMinima;
-}
+campoFecha.min = fechaMinima;
 
-if (form) {
-    form.addEventListener("submit", (e: SubmitEvent) => {
-        e.preventDefault();
+// Mostrar formulario
+abrirReserva.addEventListener("click", () => {
 
-        let warnings = "";
-        let entrar = false;
+    contenedorReserva.hidden = false;
+    success.textContent = "";
+    warnings.textContent = "";
 
-        const regexEmail = /^[-\w.%+]{1,64}@(?:[A-Z0-9-]{1,63}\.){1,125}[A-Z]{2,63}$/i;
-        const regexNombre = /^[a-zA-ZÁÉÍÓÚáéíóúñÑ\s]{3,50}$/;
+    contenedorReserva.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
 
-        if (parrafo) parrafo.innerHTML = "";
-        if (successMessage) successMessage.innerHTML = "";
+});
 
-        const nombreValor = DATOS.nombre?.value.trim() ?? "";
-        const telefonoValor = DATOS.telefono?.value.trim() ?? "";
-        const fechaValor = DATOS.fecha?.value ?? "";
-        const rutaValor = DATOS.ruta?.value.trim() ?? "";
-        const emailValor = DATOS.email?.value.trim() ?? "";
+// Ocultar formulario
+cancelarReserva.addEventListener("click", () => {
 
-        if (!regexNombre.test(nombreValor)) {
-            warnings += "El nombre no es válido <br>";
-            entrar = true;
-        }
+    contenedorReserva.hidden = true;
+    warnings.textContent = "";
 
-        if (!/^\d{10}$/.test(telefonoValor)) {
-            warnings += "El teléfono no es válido <br>";
-            entrar = true;
-        }
+});
 
-        if (!fechaValor || fechaValor < fechaMinima) {
-            warnings += "La fecha no es válida <br>";
-            entrar = true;
-        }
+// Procesar reserva
+form.addEventListener("submit", async (event) => {
 
-        if (rutaValor.length < 5) {
-            warnings += "La ruta debe tener al menos 5 caracteres <br>";
-            entrar = true;
-        }
+    event.preventDefault();
 
-        if (!regexEmail.test(emailValor)) {
-            warnings += "El email no es válido.<br>";
-            entrar = true;
-        }
+    if (botonEnviar.disabled) return;
 
-        if (entrar) {
-            if (parrafo) parrafo.innerHTML = warnings;
-            return;
-        }
+    warnings.textContent = "";
+    success.textContent = "";
 
-        const datosReserva: ReservaRuta = {
-            nombre: nombreValor,
-            email: emailValor,
-            telefono: telefonoValor,
-            fecha: fechaValor,
-            ruta: rutaValor,
-        };
+    const datosReserva = {
+        nombre: document.getElementById("nombre").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        telefono: document.getElementById("telefono").value.trim(),
+        fecha: campoFecha.value,
+        ruta: campoRuta.value
+    };
 
-        fetch("https://6ae112d6be3bc8fead983c8d.mockapi.io/ruta", {
+    const errores = [];
+
+    const regexNombre = /^[a-zA-ZÁÉÍÓÚáéíóúñÑ\s]{3,50}$/;
+    const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!regexNombre.test(datosReserva.nombre)) {
+        errores.push("El nombre no es válido.");
+    }
+
+    if (!regexEmail.test(datosReserva.email)) {
+        errores.push("El correo no es válido.");
+    }
+
+    if (!/^\d{9}$/.test(datosReserva.telefono)) {
+        errores.push("El teléfono debe tener 9 dígitos.");
+    }
+
+    if (!datosReserva.fecha || datosReserva.fecha < fechaMinima) {
+        errores.push("La fecha no es válida.");
+    }
+
+    if (!datosReserva.ruta) {
+        errores.push("Debes seleccionar una ruta.");
+    }
+
+    if (errores.length > 0) {
+        warnings.textContent = errores.join("\n");
+        return;
+    }
+
+    botonEnviar.disabled = true;
+    cancelarReserva.disabled = true;
+    botonEnviar.textContent = "Reservando...";
+    form.dataset.enviando = "true";
+
+    try {
+
+        const respuesta = await fetch(API_RESERVAS, {
             method: "POST",
             headers: {
-                "Content-Type": "application/json",
+                "Content-Type": "application/json"
             },
-            body: JSON.stringify(datosReserva),
-        })
-            .then((response: Response) => {
-                if (!response.ok) {
-                    throw new Error("Error en la solicitud");
-                }
-                return response.json() as Promise<ReservaRuta>;
-            })
-            .then(() => {
-                if (parrafo) parrafo.innerHTML = "";
-                if (successMessage) successMessage.innerHTML = "¡Reserva realizada con éxito!";
-                form.reset();
-            })
-            .catch((error: unknown) => {
-                console.error("Error al enviar los datos:", error);
-                if (parrafo) {
-                    parrafo.innerHTML =
-                        "Ocurrió un error al enviar la reserva. Por favor, inténtalo de nuevo más tarde.";
-                }
-            });
-    });
-}
+            body: JSON.stringify(datosReserva)
+        });
+
+        if (!respuesta.ok) {
+            throw new Error("Error al realizar la reserva.");
+        }
+
+        form.reset();
+
+        // Conservar la ruta seleccionada
+        campoRuta.value = datosReserva.ruta;
+
+        // Ocultar formulario tras guardar
+        contenedorReserva.hidden = true;
+
+        success.textContent =
+            "¡Reserva realizada con éxito!";
+
+        success.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+    } catch (error) {
+
+        console.error(error);
+
+        warnings.textContent =
+            "No se pudo realizar la reserva. Inténtalo nuevamente.";
+
+    } finally {
+
+        botonEnviar.disabled = false;
+        cancelarReserva.disabled = false;
+        botonEnviar.textContent = "Reservar";
+        delete form.dataset.enviando;
+
+    }
+
+});
