@@ -6,6 +6,9 @@
     <title>
       Información | EcoRuta Temuco
     </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="informacion.css">
     <link rel="stylesheet" href="accesibilidad.css">
     <script src="accesibilidad.js"></script>
@@ -42,45 +45,93 @@
         </ul>
     </nav>
     <main>
-      <section>
-        <h1>
-          Información para tu visita
-        </h1>
-        <p>
-          Consejos sencillos para planificar un recorrido responsable.
+      <section class="portada">
+        <p class="sobretitulo">Guía del visitante</p>
+      </section>
+
+      <section aria-labelledby="titulo-consejos">
+        <h2 id="titulo-consejos">
+          Consejos prácticos
+        </h2>
+        <div class="consejos">
+          <article class="consejo">
+            <span class="consejo-icono" aria-hidden="true">🌡️</span>
+            <div>
+              <h3>Clima variable</h3>
+              <p>El tiempo en La Araucanía puede cambiar rápidamente. Lleva siempre ropa de abrigo y cortavientos, incluso en verano.</p>
+            </div>
+          </article>
+          <article class="consejo">
+            <span class="consejo-icono" aria-hidden="true">🥾</span>
+            <div>
+              <h3>Calzado adecuado</h3>
+              <p>Para cualquier ruta, usa zapatillas de trekking con suela antideslizante. Evita calzado de ciudad en los senderos.</p>
+            </div>
+          </article>
+          <article class="consejo">
+            <span class="consejo-icono" aria-hidden="true">💧</span>
+            <div>
+              <h3>Hidratación</h3>
+              <p>Lleva al menos 2 litros de agua por persona en rutas de media jornada. Algunos senderos tienen puntos de agua certificados.</p>
+            </div>
+          </article>
+          <article class="consejo">
+            <span class="consejo-icono" aria-hidden="true">🗺️</span>
+            <div>
+              <h3>Mapas offline</h3>
+              <p>Descarga los mapas de las rutas antes de salir. La cobertura de datos puede ser limitada en zonas remotas.</p>
+            </div>
+          </article>
+          <article class="consejo">
+            <span class="consejo-icono" aria-hidden="true">🌿</span>
+            <div>
+              <h3>No dejes rastro</h3>
+              <p>Respeta la flora y fauna. No extraigas plantas, alimentos animales ni dejes residuos fuera de los contenedores.</p>
+            </div>
+          </article>
+          <article class="consejo">
+            <span class="consejo-icono" aria-hidden="true">🚗</span>
+            <div>
+              <h3>Transporte</h3>
+              <p>Se recomienda vehículo propio para acceder a los trailheads más alejados. Algunos cuentan con servicio de bus rural.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="titulo-faq">
+        <h2 id="titulo-faq">
+          Preguntas frecuentes
+        </h2>
+        <div class="faq">
+          <details>
+            <summary>¿Cuál es la mejor época para visitar La Araucanía?</summary>
+            <p>Entre diciembre y marzo hay mejor clima para el trekking, los lagos y los senderos de montaña. En invierno hay nieve en la cordillera y algunos accesos se complican, así que revisa las condiciones antes de salir.</p>
+          </details>
+          <details>
+            <summary>¿Hay que pagar entrada en los parques?</summary>
+            <p>Algunos parques nacionales y áreas protegidas cobran entrada y tienen horarios o cupos. Revisa la información oficial de cada lugar antes de ir.</p>
+          </details>
+          <details>
+            <summary>¿Hay que reservar alojamiento con anticipación?</summary>
+            <p>En verano, sobre todo en enero y febrero, los lugares más visitados se llenan rápido. Conviene reservar con tiempo, especialmente cabañas y camping cerca de los parques.</p>
+          </details>
+          <details>
+            <summary>¿Puedo llevar a mi mascota?</summary>
+            <p>En general no se permite el ingreso de mascotas a los parques nacionales. Confirma las reglas de cada lugar antes de viajar y, si vas a otras zonas, mantenla siempre con correa.</p>
+          </details>
+          <details>
+            <summary>¿Los senderos son aptos para niños?</summary>
+            <p>Hay senderos cortos y de baja dificultad que se pueden hacer en familia, y otros más exigentes que no lo son. Revisa la dificultad y la duración de cada ruta antes de elegir.</p>
+          </details>
+          <details>
+            <summary>¿Qué hago en caso de emergencia?</summary>
+            <p>Puedes llamar a Carabineros al 133, a la ambulancia al 131 o a Bomberos al 132. Si no tienes señal, busca el puesto de guardaparques más cercano.</p>
+          </details>
+        </div>
+        <p class="mas-preguntas">
+          ¿Más preguntas como estas? <a href="contacto.html">Contáctanos</a>
         </p>
-
-        <!-- Contenedor para cargar los datos dinámicos de MockAPI -->
-        <div id="resultado-api"></div>
-
-        <article>
-          <h2>
-            ¿Cuándo viajar?
-          </h2>
-          <p>
-            El clima y las actividades disponibles cambian según la temporada. Revisa las condiciones antes de salir.
-          </p>
-        </article>
-        <article>
-          <h2>
-            ¿Qué llevar?
-          </h2>
-          <p>
-            Usa ropa cómoda y adecuada al clima. Para una caminata, lleva agua y calzado apropiado.
-          </p>
-        </article>
-        <article>
-          <figure>
-            <img src="imagenes/icalma-araucarias.jpg" alt="Laguna de Icalma rodeada de araucarias">
-            <figcaption>Foto: Paula Misle, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</figcaption>
-          </figure>
-          <h2>
-            Cuida el entorno
-          </h2>
-          <p>
-            Respeta los senderos, no dejes basura y sigue las indicaciones de cada lugar.
-          </p>
-        </article>
       </section>
     </main>
     <footer>
@@ -111,7 +162,5 @@
             if (navOverlay) navOverlay.addEventListener("click", closeMenu);
         });
     </script>
-    <!-- Script conectado a MockAPI -->
-    <script src="script.js"></script>
   </body>
 </html>
