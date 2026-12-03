@@ -172,6 +172,15 @@ article {
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
 }
 
+/* Las tarjetas informativas usan el mismo formato que las de MockAPI */
+section > article {
+  padding: 16px;
+}
+
+section > article img {
+  border-radius: 6px;
+}
+
 .lista-destinos {
   display: grid;
   grid-template-columns: 1fr;
